@@ -173,7 +173,7 @@ export function DownloadTable({ downloads, progress, selected, onSelectionChange
                   <StatusBadge status={d.status} scan={d.scanResult} />
                 </td>
                 <td className="num">
-                  <LedMeter speed={live?.speed} running={d.status === "downloading"} variant="row" />
+                  <LedMeter speed={live?.speed} running={d.status === "downloading"} />
                 </td>
                 <td className="num">{formatEta(live?.etaSeconds)}</td>
                 <td className="muted">{formatDate(d.createdAt)}</td>

@@ -6,7 +6,7 @@ Everything to upload or paste. Permission justifications and more detail are in 
 
 | Dashboard field | Use |
 | --- | --- |
-| Package | `bdm-extension-1.0.0-store.zip` (not `extension.zip` in the project root) |
+| Package | `bdm-extension-1.0.1-store.zip` (made by `npm run ext:pack`; not `extension.zip` in the project root) |
 | Screenshots | `screenshot-1-video-panel.jpg` to `screenshot-5-download-window.jpg` (1280×800) |
 | Small promo tile | `promo-tile-440x280.jpg` |
 | Marquee promo tile (optional) | `marquee-1400x560.jpg` |

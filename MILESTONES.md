@@ -26,6 +26,11 @@ Build the application shell and establish the project architecture.
 - [x] Initialize Tauri 2, React, TypeScript, Vite and Rust.
 - [x] Create Babarify branding, application icon and professional UI.
   - [x] Compact layout, Arial / Arial Bold typography and compact popups (2026-10-26)
+  - [x] New branding (2026-11-14): the blue "B" tile from the Logo Suite as the Windows icons, installer, in-app
+        logo, splash, favicon and extension icons, plus a 16 px version on the video panel
+  - [x] Download window redesigned from the new dark UI (2026-11-14): own title bar with logo and tabs, progress
+        ring, LED meter, two-column info cards, waves; same design in the light theme
+  - [x] The same style on every screen (2026-11-14): main window, dialogs, Settings, menus and toasts, both themes
   - [x] Refreshed from the Brandboard (2026-10-25): glossy "B" app icon (all sizes, ICO), logo, splash screen, pill buttons,
         status chips with icons, gradient progress bars, stat cards with icon tiles, extension icons and panel logo
 - [x] Implement dashboard, sidebar, navigation and download table.
@@ -230,6 +235,7 @@ Package BDM for installation, maintenance and possible public distribution.
   - [x] Release checklist written (RELEASE.md); automated checks pass; install, upgrade, uninstall and browser checks done
   - [x] Tagged `v1.0.0` and published the GitHub release (private repo) with the installer, extension zip and SHA256SUMS
   - [x] Extension published on the Chrome Web Store (2026-11-05); the website prompt is in WEBSITE_STORE_PROMPT.md
+  - [~] Extension 1.0.1 (new icons, new on-video button) packed with new store images; upload pending (2026-11-14)
   - [x] Test build installed and working on your PC with the store link (your report, 2026-11-05)
   - [ ] Code signing (needs a certificate) and the clean-PC test
 

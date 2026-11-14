@@ -1690,235 +1690,11 @@ code {
   color: var(--text-2);
 }
 
-/* ---------- Per-download window ---------- */
-
-.dlw {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100vh;
-  padding: 14px 16px 16px;
-  background: var(--bg);
-  color: var(--text);
-  overflow: auto;
-}
-
-.dlw-empty {
-  align-items: center;
-  justify-content: center;
-  color: var(--text-3);
-}
-
-.dlw-tabs {
-  padding: 0;
-  margin: 0;
-}
-
-.dlw-panel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 14px 16px;
-  min-height: 210px;
-}
-
-.dlw-grid {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 7px 12px;
-  margin: 0;
-  font-size: 13px;
-}
-
-.dlw-grid dt {
-  color: var(--text-3);
-}
-
-.dlw-grid dd {
-  margin: 0;
-  min-width: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.dlw-url {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.dlw-url span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-2);
-}
-
 .icon-button.small {
   width: 24px;
   height: 24px;
   flex: none;
 }
-
-.dlw-status {
-  font-weight: 600;
-  color: var(--text-2);
-}
-
-.dlw-status-downloading {
-  color: var(--brand);
-}
-
-.dlw-status-completed {
-  color: var(--success);
-}
-
-.dlw-status-failed {
-  color: var(--danger);
-}
-
-.dlw-error {
-  display: block;
-  margin-top: 2px;
-  font-weight: 500;
-  color: var(--danger);
-}
-
-.dlw-progress {
-  height: 10px;
-}
-
-.dlw-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dlw-spacer {
-  flex: 1;
-}
-
-.dlw-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 0;
-}
-
-.dlw-map-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-3);
-}
-
-.dlw-map {
-  position: relative;
-  height: 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.dlw-seg {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--surface);
-}
-
-.dlw-seg-fill,
-.dlw-seg-single {
-  height: 100%;
-  background: var(--brand-gradient);
-}
-
-.dlw-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.dlw-table th,
-.dlw-table td {
-  text-align: left;
-  padding: 5px 10px;
-  border-bottom: 1px solid var(--border);
-  font-variant-numeric: tabular-nums;
-}
-
-.dlw-table th {
-  background: var(--surface-2);
-  color: var(--text-3);
-  font-weight: 600;
-}
-
-.dlw-limit,
-.dlw-done {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.dlw-rate {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-2);
-}
-
-.dlw-rate strong {
-  margin-left: auto;
-  color: var(--text);
-}
-
-.dlw-limit-row {
-  align-items: center;
-  max-width: 220px;
-}
-
-.dlw-when {
-  max-width: 260px;
-}
-
-.dlw-complete {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin: auto;
-  max-width: 520px;
-  text-align: center;
-}
-
-.dlw-complete h1 {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.dlw-complete-icon {
-  color: var(--success);
-}
-
-.dlw-complete .dlw-grid {
-  text-align: left;
-  width: 100%;
-}
-
-.dlw-name {
-  font-weight: 600;
-  word-break: break-word;
-}
-
-/* The download window scrolls as a whole; its sections keep their natural height. */
-.dlw > *,
-.dlw-details > * {
-  flex-shrink: 0;
-}
-
 
 /* ---------- Brandboard refresh (2026-10-25) ---------- */
 
@@ -2505,7 +2281,6 @@ h3,
 .setting-title,
 .info-title,
 .media-title,
-.dlw-complete h1,
 .empty h2,
 .stat-value {
   font-family: var(--font-heading);
@@ -2537,8 +2312,7 @@ h3,
 /* Bold Arial chips need a little more room. */
 .col-status { width: 132px; }
 
-
-/* ---------- Compact popups (dialogs, menu, toasts, download window) ----------
+/* ---------- Compact popups (dialogs, menu, toasts) ----------
    Same Babarify colours and Arial type, tighter spacing and smaller controls. */
 
 /* Dialog frame */
@@ -2789,76 +2563,6 @@ select,
   height: 24px;
 }
 
-/* Download window */
-.dlw {
-  gap: 8px;
-  padding: 10px 12px 12px;
-}
-
-.dlw-tabs button {
-  padding: 5px 9px;
-}
-
-.dlw-panel {
-  min-height: 0;
-  padding: 10px 12px;
-  border-radius: 9px;
-}
-
-.dlw-grid {
-  grid-template-columns: 112px 1fr;
-  gap: 5px 10px;
-  font-size: 12.5px;
-}
-
-.dlw-progress {
-  height: 8px;
-}
-
-.dlw-actions {
-  gap: 6px;
-}
-
-.dlw-details {
-  gap: 6px;
-}
-
-.dlw-map-label {
-  font-size: 11.5px;
-}
-
-.dlw-map {
-  height: 12px;
-}
-
-.dlw-table {
-  font-size: 11.5px;
-  border-radius: 8px;
-}
-
-.dlw-table th,
-.dlw-table td {
-  padding: 3px 8px;
-}
-
-.dlw-limit,
-.dlw-done {
-  gap: 9px;
-}
-
-.dlw-complete {
-  gap: 7px;
-}
-
-.dlw-complete h1 {
-  font-size: 17px;
-}
-
-.dlw-complete-icon {
-  width: 36px;
-  height: 36px;
-}
-
 /* ---------- Navy dialog headers ----------
    Header bands use the sidebar's Babarify navy with white text. The download
    window keeps light tabs; only its Windows title bar is navy (title_bar.rs). */
@@ -2914,8 +2618,7 @@ select,
 }
 
 /* ---------- Tighter windows ----------
-   Dialog headers match the 32px Windows title bar, and the download window's
-   tabs sit right under its title bar. */
+   Dialog headers match the 32px Windows title bar. */
 
 .modal-header {
   min-height: 32px;
@@ -2955,35 +2658,6 @@ select,
   height: 36px;
 }
 
-.dlw {
-  gap: 6px;
-  padding: 2px 10px 10px;
-}
-
-.dlw .dlw-tabs {
-  padding: 0;
-}
-
-.dlw-tabs button {
-  padding: 6px 9px 5px;
-}
-
-.dlw-panel {
-  padding: 8px 10px;
-}
-
-.dlw-grid {
-  /* minmax(0, ...) lets a long address shrink instead of widening the window. */
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 3px 10px;
-  font-size: 12px;
-}
-
-.dlw-table th,
-.dlw-table td {
-  padding: 2px 8px;
-}
-
 /* ---------- Standard type scale (all windows) ----------
    Arial body text at --text-body, Arial Bold only for titles and headings,
    captions at --text-caption. Declared last so it wins over earlier tuning. */
@@ -2995,7 +2669,6 @@ body,
 .search,
 .nav-item,
 .tabs button,
-.dlw-tabs button,
 .segmented button,
 .check,
 .check.small,
@@ -3005,8 +2678,6 @@ body,
 .field textarea,
 .context-menu,
 .toast,
-.dlw-grid,
-.dlw-table,
 .format-row,
 .playlist li,
 .file-name,
@@ -3023,13 +2694,10 @@ body,
 /* Body weight: selection shows with colour, underline or background, not bold. */
 .button,
 .tabs button,
-.dlw-tabs button,
 .tabs button[aria-selected="true"],
-.dlw-tabs button[aria-selected="true"],
 .nav-item,
 .nav-item[aria-current="page"],
 .segmented button[aria-checked="true"],
-.dlw-status,
 .link-button,
 .advanced summary {
   font-weight: var(--weight-body);
@@ -3043,7 +2711,6 @@ body,
 .statusbar,
 .stat-label,
 .downloads th,
-.dlw-map-label,
 .nav-count,
 .nav-heading,
 .queue-state,
@@ -3065,7 +2732,6 @@ body,
 .card h2,
 .info-title,
 .media-title,
-.dlw-name,
 .setting-title,
 .empty h2,
 .brand-name {
@@ -3080,12 +2746,10 @@ body,
 
 /* Headings: the page heading, totals and the "download complete" heading */
 .topbar h1,
-.dlw-complete h1,
 .stat-value {
   font-size: var(--text-heading);
   font-weight: var(--weight-title);
 }
-
 
 /* ---------- "Download with BDM?" copied-link offer ----------
    A borderless, always-on-top 360x96 window in the screen corner. */
@@ -3145,12 +2809,6 @@ body,
   gap: 4px;
 }
 
-/* Virus scan result in the download window */
-.dlw-grid dd.danger {
-  color: var(--danger);
-  font-weight: var(--weight-title);
-}
-
 /* Short text settings (e.g. subtitle languages) */
 .text-setting {
   width: 160px;
@@ -3166,7 +2824,7 @@ body,
 
 /* ---------- LED speed meters (each download) ----------
    Lit bars run from Babarify blue to green; unlit bars are light gray in the
-   list and faint slate on the download window's navy panel. */
+   list (the download window styles its own, download-window.css). */
 
 .leds {
   display: grid;
@@ -3206,125 +2864,9 @@ body,
 
 .col-speed { width: 136px; }
 
-/* In the download window: the navy panel with a digital readout. */
-.led-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 8px;
-  padding: 7px 10px;
-  border-radius: 9px;
-  background: #0f172a;
-  color: #e2e8f0;
-}
-
-.led-panel .leds {
-  height: 12px;
-}
-
-.led-panel .leds .led {
-  background: rgba(100, 116, 139, 0.28);
-}
-
-.led-panel .leds .led.peak {
-  background: #64748b;
-}
-
-.led-panel-top {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-}
-
-.led-panel-label {
-  font-size: var(--text-caption);
-  color: #e2e8f0;
-}
-
-.led-panel-value {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #10b981;
-  font-variant-numeric: tabular-nums;
-}
-
-.led-panel-value.idle {
-  color: #64748b;
-}
-
-.led-panel-unit {
-  font-size: var(--text-caption);
-  font-weight: var(--weight-title);
-  color: #2563eb;
-}
-
-.led-panel-scale {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 10.5px;
-  color: #64748b;
-  white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .leds .led {
     transition: none;
   }
 }
 
-/* ---------- Compact "Download Complete" summary ----------
-   The window shrinks around it (fit_download_window), so no centring in a
-   tall window: icon and title on one line, then the details and buttons. */
-
-.dlw.dlw-summary {
-  height: auto;
-  min-height: 100vh;
-  padding: 12px 14px;
-}
-
-.dlw-summary .dlw-complete {
-  align-items: stretch;
-  gap: 10px;
-  margin: 0;
-  max-width: none;
-  text-align: left;
-}
-
-.dlw-complete-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.dlw-complete-head .dlw-complete-icon {
-  flex: none;
-  width: 28px;
-  height: 28px;
-}
-
-.dlw-complete-head h1 {
-  font-size: var(--text-heading);
-  line-height: 1.2;
-}
-
-.dlw-complete-head .dlw-name {
-  margin-top: 2px;
-  font-size: var(--text-body);
-  font-weight: 400;
-  color: var(--text-3);
-}
-
-.dlw-summary .dlw-grid .path {
-  font-family: inherit;
-  font-size: var(--text-body);
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.dlw-summary .dlw-actions {
-  justify-content: flex-end;
-}

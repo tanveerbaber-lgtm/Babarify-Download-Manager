@@ -1,0 +1,439 @@
+/* ---------- Babarify 2026 style (all screens) ----------
+   The look of the new download window (download-window.css) for the main
+   window, dialogs, settings, menus and toasts: deep navy with blue glow in the
+   dark theme, soft blue-white in the light theme, 12 px cards with blue
+   borders, gradient primary buttons, outlined secondary buttons and glowing
+   tab underlines. Loaded after app.css, so these rules win. */
+
+:root {
+  --bg: #f2f6ff;
+  --surface: #ffffff;
+  --surface-2: #f6f9ff;
+  --border: #dbe5f6;
+  --border-strong: #c3d3ee;
+  --text-3: #5b6b84;
+  --hover: rgba(37, 99, 235, 0.05);
+  --selected: rgba(37, 99, 235, 0.1);
+
+  --sidebar: #0a1430;
+  --sidebar-border: rgba(96, 165, 250, 0.14);
+  --sidebar-active: rgba(37, 99, 235, 0.35);
+
+  --btn-soft: #ffffff;
+  --btn-soft-hover: rgba(37, 99, 235, 0.08);
+  --btn-soft-border: #b9cbea;
+  --btn-soft-text: #1e3a8a;
+  --icon-soft: #eaf1ff;
+  --track: #dbe5f6;
+
+  --ui-page: linear-gradient(180deg, #f5f8ff 0%, #eef4ff 100%);
+  --ui-bar: #ffffff;
+  --ui-bar-text: #0f172a;
+  --ui-bar-icon: #475569;
+  --ui-card-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --ui-primary: linear-gradient(90deg, #1d4ed8, #2563eb 55%, #0ea5e9);
+  --ui-primary-glow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  --ui-tab-glow: 0 0 10px rgba(34, 211, 238, 0.7);
+  --ui-input-bg: #ffffff;
+  --ui-icon: #2563eb;
+  --ui-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 62C90 30 170 78 270 60S450 18 600 40V90H0Z' fill='%232563eb' fill-opacity='.08'/%3E%3Cpath d='M0 76C110 52 210 92 330 72S500 46 600 64V90H0Z' fill='%2306b6d4' fill-opacity='.1'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a1530;
+  --surface: #0f1f45;
+  --surface-2: #12254f;
+  --border: rgba(96, 165, 250, 0.16);
+  --border-strong: rgba(96, 165, 250, 0.3);
+  --text: #f1f5ff;
+  --text-2: #cfdaf0;
+  --text-3: #9fb0cf;
+  --hover: rgba(96, 165, 250, 0.07);
+  --selected: rgba(59, 130, 246, 0.2);
+
+  --sidebar: #081129;
+  --sidebar-border: rgba(96, 165, 250, 0.12);
+
+  --btn-soft: rgba(15, 32, 72, 0.6);
+  --btn-soft-hover: rgba(96, 165, 250, 0.14);
+  --btn-soft-border: rgba(147, 197, 253, 0.45);
+  --btn-soft-text: #e6eeff;
+  --icon-soft: rgba(59, 130, 246, 0.16);
+  --track: rgba(148, 163, 184, 0.16);
+
+  --ui-page: radial-gradient(120% 80% at 50% 0%, #10275a 0%, #0b1736 55%, #081129 100%);
+  --ui-bar: #0a1430;
+  --ui-bar-text: #ffffff;
+  --ui-bar-icon: #b7c4dd;
+  --ui-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --ui-primary-glow: 0 6px 18px rgba(37, 99, 235, 0.45);
+  --ui-input-bg: rgba(8, 17, 41, 0.6);
+  --ui-icon: #60a5fa;
+  --ui-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 62C90 30 170 78 270 60S450 18 600 40V90H0Z' fill='%232563eb' fill-opacity='.28'/%3E%3Cpath d='M0 76C110 52 210 92 330 72S500 46 600 64V90H0Z' fill='%2306b6d4' fill-opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* Page and sidebar */
+.main {
+  background: var(--ui-page);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #0c1838 0%, #081129 100%);
+  border-right: 1px solid var(--sidebar-border);
+}
+
+.brand img {
+  border-radius: 7px;
+}
+
+.nav-item {
+  position: relative;
+  border-radius: 10px;
+}
+
+.nav-item[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.75), rgba(14, 165, 233, 0.35));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #22d3ee;
+  box-shadow: var(--ui-tab-glow);
+}
+
+.nav-item[aria-current="page"] svg {
+  color: #fff;
+}
+
+.topbar h1 {
+  font-size: 18px;
+}
+
+.statusbar {
+  background: var(--ui-bar);
+  border-top: 1px solid var(--border);
+}
+
+/* Buttons */
+.button {
+  border-radius: 10px;
+  border: 1px solid var(--btn-soft-border);
+  background: var(--btn-soft);
+  color: var(--btn-soft-text);
+  font-weight: 700;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--btn-soft-hover);
+}
+
+.button svg {
+  color: inherit;
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--ui-primary);
+  color: #fff;
+  box-shadow: var(--ui-primary-glow);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--ui-primary);
+  filter: brightness(1.08);
+}
+
+.button.danger {
+  border-color: transparent;
+  background: linear-gradient(90deg, #b91c1c, #ef4444);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+}
+
+.icon-button {
+  border-radius: 8px;
+  color: var(--ui-icon);
+}
+
+.icon-button:hover:not(:disabled) {
+  background: var(--btn-soft-hover);
+}
+
+.icon-button.bordered {
+  border: 1px solid var(--btn-soft-border);
+  border-radius: 10px;
+}
+
+/* Search and inputs */
+.search,
+.field input[type="text"],
+.field input[type="url"],
+.field input[type="number"],
+.field input:not([type]),
+.field select,
+.field textarea,
+.input-with-icon,
+.number-input,
+.time-input,
+.links-input,
+.text-setting input {
+  border: 1px solid var(--btn-soft-border);
+  border-radius: 8px;
+  background: var(--ui-input-bg);
+  color: var(--text);
+}
+
+.input-with-icon input,
+.search input {
+  background: transparent;
+}
+
+.search svg,
+.input-with-icon svg {
+  color: var(--ui-icon);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.input-with-icon:focus-within,
+.search:focus-within,
+.number-input:focus,
+.time-input:focus,
+.links-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Cards: stats, settings, the download list */
+.stat,
+.card,
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ui-card-shadow);
+}
+
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .table-wrap {
+  background: rgba(15, 32, 72, 0.55);
+}
+
+.downloads th {
+  background: transparent;
+  color: var(--text-3);
+}
+
+.downloads tbody tr:hover {
+  background: var(--hover);
+}
+
+.downloads tbody tr.selected {
+  background: var(--selected);
+  box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+/* Switches, segmented controls, chips */
+.switch:checked {
+  background: var(--ui-primary);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+}
+
+.segmented {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.segmented button {
+  border-radius: 8px;
+}
+
+.segmented button[aria-checked="true"] {
+  background: var(--ui-primary);
+  color: #fff;
+  box-shadow: var(--ui-primary-glow);
+}
+
+.segmented button[aria-checked="true"] svg {
+  color: #fff;
+}
+
+.chip {
+  border: 1px solid var(--btn-soft-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--btn-soft-text);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--ui-primary);
+  color: #fff;
+}
+
+/* Tabs: glowing underline */
+.tabs button {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+.tabs button[aria-selected="true"],
+.modal .tabs button[aria-selected="true"] {
+  color: var(--ui-bar-text);
+  font-weight: 700;
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg, transparent 40%, rgba(59, 130, 246, 0.12));
+}
+
+.tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #2563eb, #22d3ee);
+  box-shadow: var(--ui-tab-glow);
+}
+
+/* Dialogs: Babarify title bar with the logo, waves behind the buttons */
+.modal {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--ui-page);
+  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.45);
+}
+
+.modal-header,
+.modal .tabs {
+  background: var(--ui-bar);
+  color: var(--ui-bar-text);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header {
+  border-radius: 14px 14px 0 0;
+}
+
+.modal-header h2,
+.modal .tabs button[aria-selected="true"] {
+  color: var(--ui-bar-text);
+}
+
+.modal .tabs button {
+  color: var(--ui-bar-icon);
+}
+
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+}
+
+.modal-header h2::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: url("/logo.png") center / contain no-repeat;
+}
+
+.modal-header .icon-button,
+.tabs .tabs-close {
+  color: var(--ui-bar-icon);
+}
+
+.modal-header .icon-button:hover:not(:disabled),
+.tabs .tabs-close:hover:not(:disabled) {
+  background: #e11d48;
+  color: #fff;
+}
+
+.modal-body {
+  background: transparent;
+}
+
+.modal-footer {
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--ui-wave) bottom / 100% 64px no-repeat;
+}
+
+/* The item a dialog is about (New Download, Download info) */
+.info-head {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ui-card-shadow);
+}
+
+:root[data-theme="dark"] .info-head {
+  background: rgba(15, 32, 72, 0.55);
+}
+
+.info-icon {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9 60%, #22c55e);
+  box-shadow: 0 0 14px rgba(14, 165, 233, 0.35);
+}
+
+.info-chip {
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Menus and toasts */
+.context-menu,
+.toast {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.35);
+}
+
+:root[data-theme="dark"] .context-menu,
+:root[data-theme="dark"] .toast {
+  background: #0d1b3d;
+}
+
+/* Copied-link offer window */
+.offer {
+  border: 1px solid var(--border);
+  background: var(--ui-page);
+}
+
+/* Progress bars in the list: Babarify blue, cyan and green */
+.progress-bar {
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e);
+}
+
+/* Dialogs that open on tabs (Add download, Batch) show the logo before the tabs. */
+.modal .tabs {
+  align-items: stretch;
+}
+
+.modal .tabs::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  margin: 0 8px 0 4px;
+  border-radius: 6px;
+  background: url("/logo.png") center / contain no-repeat;
+}

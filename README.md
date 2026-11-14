@@ -88,7 +88,7 @@ assets/*.png         Brand guide
 Regenerate icons after changing the logo:
 
 ```powershell
-cd src-tauri; npx tauri icon ../assets/brand/bdm-app-icon.svg -o icons
+cd src-tauri; npx tauri icon ../assets/brand/bdm-app-icon.png -o icons
 ```
 
 ## Browser extension

@@ -537,7 +537,7 @@ export default function App() {
 function EmptyState({ filtered, onAdd }: { filtered: boolean; onAdd: () => void }) {
   return (
     <div className="empty">
-      <Logo size={64} tile />
+      <Logo size={64} />
       <h2>{filtered ? "Nothing here" : "No downloads yet"}</h2>
       <p>{filtered ? "No downloads match this view or search." : "Paste a link, send one from your browser, or grab a video."}</p>
       {!filtered && <p className="tagline">{TAGLINE}</p>}

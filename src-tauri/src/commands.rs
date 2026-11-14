@@ -703,10 +703,12 @@ pub async fn open_download_window(id: String, app: tauri::AppHandle, state: Stat
     let window = tauri::WebviewWindowBuilder::new(&app, &label, tauri::WebviewUrl::App("index.html".into()))
         .title(d.title.as_deref().unwrap_or(&d.file_name))
         // Tall enough for the speed meter, the details and the first connections.
-        .inner_size(500.0, 500.0)
+        .inner_size(560.0, 500.0)
         // Low enough for the compact "Download Complete" summary.
-        .min_inner_size(420.0, 200.0)
+        .min_inner_size(440.0, 200.0)
         .resizable(true)
+        // The window draws its own Babarify title bar (logo, tabs, window buttons).
+        .decorations(false)
         .build()
         .map_err(|e| AppError::Internal(format!("couldn't open the download window: {e}")))?;
     crate::title_bar::paint(&window);

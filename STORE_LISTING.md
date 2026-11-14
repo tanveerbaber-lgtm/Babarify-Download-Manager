@@ -25,15 +25,10 @@ against Google's and Microsoft's documentation on 2026-10-26; check the dashboar
 
 ### Make the upload ZIP
 
-The ZIP must have `manifest.json` at its root and nothing BDM doesn't ship (no `tests` folder):
+`npm run ext:pack` writes two ZIPs to `dist-extension/`, both with `manifest.json` at the root and no `tests` folder:
 
-```powershell
-$src = "E:\Babarify Download Manager\extension"; $out = "E:\BDM Store\extension-store"
-Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory $out | Out-Null
-Copy-Item "$src\*" $out -Recurse -Exclude tests
-# Remove the "key" line from the store copy's manifest, then:
-Compress-Archive -Path "$out\*" -DestinationPath "E:\BDM Store\bdm-extension.zip" -Force
-```
+- `bdm-extension-<version>-store.zip`: **upload this one.** Its manifest has no `key`.
+- `bdm-extension-<version>.zip`: keeps the development `key`, for loading unpacked (the release download).
 
 ### Images to prepare
 

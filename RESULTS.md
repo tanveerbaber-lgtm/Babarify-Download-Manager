@@ -890,4 +890,80 @@ Measured on this PC with the Sprite Fright video on YouTube (yt-dlp 2026.10.21 s
   layout with sample data. Not checked: clicking the button in a real build. Not in the v1.0.0 release yet.
 - Test installer: `E:\BDM Release\test\BabarifyDownloadManager_1.0.0_x64-setup-test.exe`, 3,546,086 bytes, SHA-256
   `4522f6fe677c1b2c761a09b269f1385a7a3db5b050b2523f6e31f4f739516da1`. `npm run check` and the build passed. The user
-  installed it and reports it updated and working. The v1.0.0 release still has the earlier build.
+  installed it and reports it updated and working.
+- Release updated (user approved): this installer, SHA256SUMS and notes replaced on v1.0.0. The extension zip is
+  unchanged. Moving the `v1.0.0` tag from afcdbef to 72e0a1d was blocked by a permission check, so it's for the user
+  to run. The website still needs the new checksum.
+
+## New app icon (2026-11-08)
+
+- Source: `assets/Babarify Download App Icon.png` (1254 px, white background). The tile was cut out with transparent
+  corners, without the light shadow under it, into `assets/brand/bdm-app-icon.png` (1024 px).
+- Regenerated `src-tauri/icons` (ICO, PNGs; the Android/iOS folders the tool adds were removed), the extension's
+  16/32/48/128 icons and `public/logo.png` (in-app logo, splash, favicon). The old SVG icon and mark were removed.
+- The video panel's inline logo is a 16 px SVG drawing of the new icon: blue tile, white arrow and tray, green arc.
+  At 16-32 px the word "Babarify" in the icon can't be read; the arrow and tile still can.
+- Checked: type check, frontend build, 14 extension tests, the sidebar logo and the panel button rendered with sample
+  data, and the icon at 16-256 px on light and dark backgrounds. Not checked: the installed app, taskbar or tray.
+- Not in the v1.0.0 release yet. The extension's new icons reach store users only with a new store upload, which needs
+  a higher extension version. Store images, website screenshots and the how-to video still show the old icon.
+- Test installer with the new icon: `E:\BDM Release\test\BabarifyDownloadManager_1.0.0_x64-setup-icon-test.exe`,
+  3,783,811 bytes, SHA-256 `735092b8efb39244fad17f428186c870e93ba94fd5e7f59cc79bbcca08cc3cf9`. `npm run check` passed;
+  the build first failed because C: was full and passed with its temporary files on E:. The new icon was read back
+  from both `bdm.exe` and the installer. Not installed yet.
+
+## New branding and download window (2026-11-14)
+
+- Logo: the blue "B" tile from `assets/New Branding/Babarify Download Manager Logo Suite.png`, cut out with transparent
+  corners, replaces the 2026-11-08 icon everywhere (Windows icons, installer, in-app logo, splash, favicon, extension
+  icons). The video panel button draws a 16 px SVG of it. The wordmark wasn't used: its navy text doesn't show on dark.
+- Download window, from `Babarify Dark Download Manager UI.png`: its own title bar (logo, tabs with icons, minimise,
+  maximise, close; it can be dragged), a progress ring, the file name with a big speed readout, an 18-LED meter,
+  two-column info cards with icons, gradient buttons over waves. Speed Limit, When Done and "Download completed
+  successfully!" follow the same design. The light theme uses the same layout. New styles in
+  `download-window.css`; the old download-window and LED-panel styles were removed from `app.css`.
+- Kept from before, though not in the mockup: the file name, the connections map and table, the virus scan result,
+  and an Open button. The mockup's "Time taken" isn't shown, because BDM doesn't record when a download started;
+  the summary shows when it finished instead.
+- New capability `download-window.json`: download windows may move, minimise and maximise themselves.
+- Checked with sample data in Chrome at 560 and 440 px wide, in both themes, on every tab and the summary. Not
+  checked in the real app: dragging, the window buttons, resizing the frameless window, and the summary shrinking.
+
+## New style on every screen (2026-11-14)
+
+- `src/styles/theme-2026.css`, loaded after `app.css`, gives the main window, dialogs, Settings, Browser Integration,
+  menus, toasts and the copied-link offer the download window's look. Dark: deep navy with blue glow. Light:
+  soft blue-white. Both use 12 px cards with blue borders, gradient primary buttons, outlined secondary buttons,
+  glowing tab and sidebar highlights, and the "B" logo in every dialog's title bar with waves behind its buttons.
+- Checked with sample data in both themes: the main list, Add download, New Download (from the browser), Video
+  Downloader, Batch, Edit Queue, Settings, Browser Integration and the right-click menu. Not checked in the real app.
+- The main window keeps Windows' own title bar (painted navy). The extension's popup and options pages are unchanged;
+  restyling them needs a new store upload.
+- Test installer with the new logo, download window and style: `E:\BDM Release\test\BabarifyDownloadManager_1.0.0_x64-setup-new-style.exe`,
+  3,719,082 bytes, SHA-256 `ff03bf1acd792ca45714b03eb5d57cb74df65fab9649a51f82f3876c695dcdd1`. Built with temporary
+  files on E:; the installer carries the "B" icon. Not installed yet.
+
+## Smaller on-video button with the original logo (2026-11-14)
+
+- The "Download With BDM" button is now 22 px tall, with a glowing blue-cyan-green border so it stands out on any video: a dark slate box with the original "B" logo image
+  (`assets/brand/bdm-mark.png`, cut from the Logo Suite, not redrawn), a divider, the label, ? and ×, and a green
+  ⚡ FAST badge on its top edge. The logo is inline in the script, so no page can block it or detect the extension
+  by it. The quality menu is exactly as wide as the button (about 185 px, was 248), with smaller rows and a blue edge.
+- The button now sits inside the video's top-right corner (12 px down, 8 px in) instead of above the video.
+- Checked: the extension's own styles and markup rendered on dark and light backdrops and with the menu open
+  (`store-assets/video-button-preview.png`), syntax check and 14 extension tests. Not checked on a real site yet.
+  Store users get it only with a new store upload (extension version above 1.0.0).
+
+## Extension 1.0.1 ready for the Chrome Web Store (2026-11-14)
+
+- Extension version raised to 1.0.1 (the store refuses a repeated version); the BDM app stays 1.0.0.
+- `npm run ext:pack` now also writes `bdm-extension-<version>-store.zip` without the `key`.
+  `store-assets/bdm-extension-1.0.1-store.zip` (81,274 bytes, SHA-256
+  `8a68717ba33119a8a31a46ad8f7d2aaa39f829db71408eae59da236dad297a0b`) replaces the 1.0.0 store zip.
+- Checked: the zip has the manifest at its root, version 1.0.1, no `key`, and the 15 shipped files (no tests). It
+  loads in a fresh Chrome profile and its service worker starts. 14 extension tests pass.
+- Store images remade with the new logo and style: the five 1280x800 screenshots (the video panel with the real
+  button, the popup with the new icon, New Download, the download list, the download window), the 440x280 tile and
+  the 1400x560 marquee. The app shots use sample data.
+- Changes in 1.0.1: the new "B" icons, and the 22 px on-video button (original logo, FAST badge, glowing border,
+  inside the video's top-right corner, menu as wide as the button). It works with the released BDM 1.0.0.

@@ -15,16 +15,15 @@ function colors(count: number): string[] {
   });
 }
 const ROW_COLORS = colors(12);
-const PANEL_COLORS = colors(24);
 
-/** "07.5" MB/s, or "737" KB/s below 1 MB/s, for the digital readout. */
-function digits(bytesPerSec: number): { value: string; unit: string } {
+/** "07.5" MB/s, or "737" KB/s below 1 MB/s, for a digital readout. */
+export function digits(bytesPerSec: number): { value: string; unit: string } {
   if (bytesPerSec < MB) return { value: String(Math.round(bytesPerSec / 1024)).padStart(3, "0"), unit: "KB/s" };
   return { value: (bytesPerSec / MB).toFixed(1).padStart(4, "0"), unit: "MB/s" };
 }
 
 /** The download's peak speed while this meter is shown, and the scale it implies. */
-function usePeak(speed: number, running: boolean) {
+export function usePeak(speed: number, running: boolean) {
   const [peak, setPeak] = useState(0);
   useEffect(() => {
     if (running && speed > peak) setPeak(speed);
@@ -33,7 +32,9 @@ function usePeak(speed: number, running: boolean) {
   return { peak, scaleMb };
 }
 
-function Leds({ palette, speed, peak, scaleMb, running }: { palette: string[]; speed: number; peak: number; scaleMb: number; running: boolean }) {
+export const HERO_COLORS = colors(18);
+
+export function Leds({ palette, speed, peak, scaleMb, running }: { palette: string[]; speed: number; peak: number; scaleMb: number; running: boolean }) {
   const n = palette.length;
   const lit = running ? Math.round(Math.min(1, speed / (scaleMb * MB)) * n) : 0;
   const peakLed = peak > 0 ? Math.min(n - 1, Math.max(0, Math.round((peak / (scaleMb * MB)) * n) - 1)) : -1;
@@ -46,39 +47,14 @@ function Leds({ palette, speed, peak, scaleMb, running }: { palette: string[]; s
   );
 }
 
-/**
- * A download's speed as Babarify LED bars (blue to green). `row` is the
- * compact meter in front of the speed in the list; `panel` is the navy
- * meter with a digital readout in the download window.
- */
-export function LedMeter({ speed = 0, running, variant }: { speed?: number; running: boolean; variant: "row" | "panel" }) {
+/** A download's speed as Babarify LED bars (blue to green) in front of the speed, for the download list. */
+export function LedMeter({ speed = 0, running }: { speed?: number; running: boolean }) {
   const { peak, scaleMb } = usePeak(speed, running);
   const label = running ? formatSpeed(speed) : "—";
-
-  if (variant === "row") {
-    return (
-      <span className="led-row" role="meter" aria-label="Speed" aria-valuemin={0} aria-valuemax={scaleMb} aria-valuenow={Number((speed / MB).toFixed(1))}>
-        <Leds palette={ROW_COLORS} speed={speed} peak={peak} scaleMb={scaleMb} running={running} />
-        <span className="led-row-value">{label}</span>
-      </span>
-    );
-  }
-
-  const now = digits(running ? speed : 0);
-  const best = digits(peak);
   return (
-    <div className="led-panel" role="meter" aria-label="Download speed" aria-valuemin={0} aria-valuemax={scaleMb} aria-valuenow={Number((speed / MB).toFixed(1))}>
-      <div className="led-panel-top">
-        <span className="led-panel-label">Speed</span>
-        <span className={running ? "led-panel-value" : "led-panel-value idle"}>{now.value}</span>
-        <span className="led-panel-unit">{now.unit}</span>
-      </div>
-      <Leds palette={PANEL_COLORS} speed={speed} peak={peak} scaleMb={scaleMb} running={running} />
-      <div className="led-panel-scale">
-        <span>0</span>
-        <span>{peak > 0 ? `peak ${best.value.replace(/^0+(?=\d)/, "")} ${best.unit}` : running ? "" : "Not downloading"}</span>
-        <span>{scaleMb} MB/s</span>
-      </div>
-    </div>
+    <span className="led-row" role="meter" aria-label="Speed" aria-valuemin={0} aria-valuemax={scaleMb} aria-valuenow={Number((speed / MB).toFixed(1))}>
+      <Leds palette={ROW_COLORS} speed={speed} peak={peak} scaleMb={scaleMb} running={running} />
+      <span className="led-row-value">{label}</span>
+    </span>
   );
 }
