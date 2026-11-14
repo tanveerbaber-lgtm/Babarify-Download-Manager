@@ -958,8 +958,10 @@ Measured on this PC with the Sprite Fright video on YouTube (yt-dlp 2026.10.21 s
 
 - Extension version raised to 1.0.1 (the store refuses a repeated version); the BDM app stays 1.0.0.
 - `npm run ext:pack` now also writes `bdm-extension-<version>-store.zip` without the `key`.
-  `store-assets/bdm-extension-1.0.1-store.zip` (81,274 bytes, SHA-256
-  `8a68717ba33119a8a31a46ad8f7d2aaa39f829db71408eae59da236dad297a0b`) replaces the 1.0.0 store zip.
+  `store-assets/bdm-extension-1.0.1-store.zip` (81,058 bytes, SHA-256
+  `4362640d115b56e85b1d1110b654f3173a6bddc85db6715c069bc3295b2851e5`) replaces the 1.0.0 store zip.
+- **Fixed after the first upload attempt:** the store said "No manifest found in package" because the zip stored
+  names as `./manifest.json`. The pack script now lists its entries by name; the zip's names start at the root.
 - Checked: the zip has the manifest at its root, version 1.0.1, no `key`, and the 15 shipped files (no tests). It
   loads in a fresh Chrome profile and its service worker starts. 14 extension tests pass.
 - Store images remade with the new logo and style: the five 1280x800 screenshots (the video panel with the real
@@ -967,3 +969,15 @@ Measured on this PC with the Sprite Fright video on YouTube (yt-dlp 2026.10.21 s
   the 1400x560 marquee. The app shots use sample data.
 - Changes in 1.0.1: the new "B" icons, and the 22 px on-video button (original logo, FAST badge, glowing border,
   inside the video's top-right corner, menu as wide as the button). It works with the released BDM 1.0.0.
+
+## Website images in the new style (2026-11-14)
+
+- `website-assets/`: 01–14, 16 and 18 retaken in the 2026 style at 2x with sample data (download windows in the dark
+  theme), plus `bdm-icon-160.png` and `bdm-icon-512.png`. `15` and `17` are unchanged. The popup image is the earlier
+  one with the new icon put into its header.
+- `WEBSITE_UPDATE_PROMPT.md`: replace the BDM icon and ten page images, three alt texts, and the installer checksum
+  (`ff03bf1a…dcdd1`, 3,719,082 bytes, shown as 3.5 MB). Download links stay the same.
+- **Release updated (user approved):** v1.0.0 now serves the new-style installer (`ff03bf1a…dcdd1`), the extension
+  1.0.1 zip for Edge (`08cf65f5850d5ee4f5a0842450e814949459ebe374232dc1e35fc5d968a53752`, with the development key),
+  new SHA256SUMS and notes. All three public downloads were fetched and match. The `v1.0.0` tag wasn't moved (it
+  needs a force-push, blocked earlier); the website prompt can now be sent.
