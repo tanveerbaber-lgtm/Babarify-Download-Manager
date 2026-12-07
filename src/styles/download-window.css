@@ -2,7 +2,6 @@
    Babarify title bar with tabs, a progress ring, an LED speed meter, two-column
    info cards and waves behind the buttons. Light by default, dark with
    [data-theme="dark"]; both use the same layout. */
-
 .dw {
   --dw-bg: linear-gradient(180deg, #f5f8ff 0%, #eef4ff 100%);
   --dw-bar: #ffffff;
@@ -95,52 +94,6 @@
 
 .dw-brand img {
   border-radius: 6px;
-}
-
-.dw-tabs {
-  display: flex;
-  align-items: stretch;
-}
-
-.dw-tabs button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  border: 0;
-  background: none;
-  color: var(--dw-tab);
-  font: inherit;
-  font-size: 12.5px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.dw-tabs button svg {
-  color: var(--dw-icon);
-}
-
-.dw-tabs button:hover {
-  color: var(--dw-tab-active);
-}
-
-.dw-tabs button[aria-selected="true"] {
-  color: var(--dw-tab-active);
-  font-weight: 700;
-  background: linear-gradient(180deg, transparent 40%, rgba(59, 130, 246, 0.12));
-}
-
-.dw-tabs button[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(90deg, #2563eb, #22d3ee);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
 }
 
 .dw-drag {
@@ -448,148 +401,10 @@
   font-weight: 400;
 }
 
-/* Speed limit */
-.dw-hero-limit h1 {
-  flex: 1;
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.dw-gauge {
-  color: var(--dw-icon);
-  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.5));
-}
-
-.dw-limit {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-}
-
-.dw-check {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--dw-text);
-  cursor: pointer;
-}
-
-.dw-check input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: #2563eb;
-}
-
-.dw-check:has(input:disabled) {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.dw-limit-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-left: 28px;
-  color: var(--dw-text-2);
-}
-
-.dw-input,
-.dw-select {
-  height: 34px;
-  border: 1px solid var(--dw-btn-border);
-  border-radius: 8px;
-  background: var(--dw-input-bg);
-  color: var(--dw-text);
-  font: inherit;
-  font-size: 14px;
-}
-
-.dw-input {
-  width: 160px;
-  text-align: center;
-  font-weight: 700;
-}
-
-.dw-input:disabled {
-  opacity: 0.55;
-}
-
-.dw-input:focus,
-.dw-select:focus {
-  outline: none;
-  box-shadow: var(--focus);
-}
-
 .dw-presets {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.dw-preset {
-  flex: 1;
-  min-width: 70px;
-  height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--dw-btn-border);
-  border-radius: 999px;
-  background: none;
-  color: var(--dw-btn-text);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.dw-preset:hover {
-  background: var(--dw-btn-hover);
-}
-
-.dw-preset[aria-pressed="true"] {
-  border-color: transparent;
-  background: linear-gradient(90deg, #1d4ed8, #2563eb 55%, #0ea5e9);
-  color: #fff;
-}
-
-.dw-hint {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 12px;
-  color: var(--dw-label);
-}
-
-.dw-hint svg {
-  flex: none;
-  color: var(--dw-icon);
-}
-
-/* When done */
-.dw-done {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.dw-done-options {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.dw-done-mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 62px;
-  height: 62px;
-  border: 4px solid var(--dw-good);
-  border-radius: 50%;
-  color: var(--dw-good);
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
 }
 
 .dw-checks {
@@ -597,33 +412,6 @@
   flex-direction: column;
   gap: 10px;
   padding-top: 4px;
-}
-
-.dw-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-weight: 700;
-}
-
-.dw-select {
-  max-width: 320px;
-  padding: 0 10px;
-}
-
-/* Thin progress bar under the other tabs */
-.dw-bar {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--dw-track);
-  overflow: hidden;
-}
-
-.dw-bar > div {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e);
-  transition: width 0.4s ease;
 }
 
 /* Footer buttons over the waves */
@@ -692,79 +480,40 @@
   border-radius: 999px;
 }
 
+.dw-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: var(--dw-card);
+}
+
+/* "Get Babarify Media Player", shown when Preview needs the player. */
+.dw-offer {
+  margin: -4px 0 0;
+}
+
+.dw-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dw-icon);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.dw-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 4px;
+}
+
 .dw-btn:focus-visible,
-.dw-preset:focus-visible,
-.dw-tabs button:focus-visible,
 .dw-winbuttons button:focus-visible {
   outline: none;
   box-shadow: var(--focus);
-}
-
-/* Connections */
-.dw-details {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.dw-map-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--dw-label);
-}
-
-.dw-map {
-  position: relative;
-  height: 12px;
-  border: 1px solid var(--dw-card-border);
-  border-radius: 4px;
-  background: var(--dw-card);
-  overflow: hidden;
-}
-
-.dw-seg {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--dw-card-border);
-}
-
-.dw-seg-fill,
-.dw-seg-single {
-  height: 100%;
-  background: linear-gradient(90deg, #2563eb, #22c55e);
-}
-
-.dw-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--dw-card-border);
-  border-radius: 10px;
-  background: var(--dw-card);
-  font-size: 12px;
-  overflow: hidden;
-}
-
-.dw-table th,
-.dw-table td {
-  padding: 4px 10px;
-  border-bottom: 1px solid var(--dw-card-border);
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.dw-table tr:last-child td {
-  border-bottom: 0;
-}
-
-.dw-table th {
-  color: var(--dw-label);
-  font-weight: 700;
-}
-
-.dw-muted {
-  color: var(--dw-label);
 }
 
 /* "Download Complete" summary: the window shrinks around it (fit_download_window). */
@@ -817,14 +566,6 @@
     display: none;
   }
 
-  .dw-tabs button {
-    padding: 0 8px;
-  }
-
-  .dw-tabs button svg {
-    display: none;
-  }
-
   .dw-cols {
     grid-template-columns: minmax(0, 1fr);
     gap: 7px;
@@ -839,8 +580,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dw-ring-fill,
-  .dw-bar > div {
+  .dw-ring-fill {
     transition: none;
   }
 }

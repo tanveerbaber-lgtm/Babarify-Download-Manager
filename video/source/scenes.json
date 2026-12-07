@@ -1,0 +1,235 @@
+[
+ {
+  "id": "01-title",
+  "kind": "title",
+  "title": "How to install and use",
+  "sub": "Babarify Download Manager and its browser extension",
+  "say": "Welcome. In a few minutes, you'll install Babarify Download Manager, add its browser extension, and start downloading."
+ },
+ {
+  "id": "02-website",
+  "part": "Part 1: Install BDM",
+  "title": "Download the installer",
+  "image": "shots/website.png",
+  "rings": [
+   [
+    13.4,
+    78.5,
+    23,
+    9
+   ]
+  ],
+  "say": "Go to babarify dot com slash B D M, and click Download for Windows.",
+  "cap": "Go to babarify.com/babarify-download-manager and click Download for Windows."
+ },
+ {
+  "id": "03-smartscreen",
+  "part": "Part 1: Install BDM",
+  "title": "Run the installer",
+  "kind": "smartscreen",
+  "say": "Run the installer. It installs for your Windows user, with no admin prompt. BDM isn't code signed yet, so Windows may say it protected your PC. If it does, choose More info, then Run anyway."
+ },
+ {
+  "id": "04-main",
+  "part": "Part 1: Install BDM",
+  "title": "Meet BDM",
+  "image": "shots/main.png",
+  "say": "Here's BDM. Every download shows its size, its progress and a live speed meter, with your queues and categories on the left."
+ },
+ {
+  "id": "05-tools",
+  "part": "Part 1: Install BDM",
+  "title": "Set up video downloads",
+  "image": "shots/setup-tools.png",
+  "rings": [
+   [
+    35.9,
+    62.2,
+    12.5,
+    5.5
+   ]
+  ],
+  "say": "For video and audio, BDM uses open source media tools. The first time you open Video Downloader, click Install media tools. You only need to do this once.",
+  "zoom": 1.7
+ },
+ {
+  "id": "06-extension",
+  "part": "Part 2: Add the browser extension",
+  "title": "Add the extension",
+  "image": "shots/chrome-extensions.png",
+  "rings": [
+   [
+    93.6,
+    3.9,
+    12.5,
+    5.8
+   ],
+   [
+    6.6,
+    11.6,
+    10.5,
+    5.8
+   ]
+  ],
+  "say": "Next, the browser extension. On the B D M page, download the browser extension, and unzip it. Open Chrome's extensions page, turn on Developer mode, click Load unpacked, and pick the unzipped folder. Edge works the same way. A Chrome Web Store version is on its way.",
+  "cap": "On babarify.com/babarify-download-manager, download the browser extension and unzip it. Open chrome://extensions, turn on Developer mode, click Load unpacked and pick the folder. Edge works the same way. A Chrome Web Store version is on its way."
+ },
+ {
+  "id": "07-popup",
+  "part": "Part 2: Add the browser extension",
+  "title": "Check the connection",
+  "image": "../../../../../../../../../../../E:/Babarify Download Manager/website-assets/16-extension-popup.png",
+  "say": "Pin the B D M button to your toolbar. Its popup should say Connected to B D M. If it doesn't, restart your browser once.",
+  "cap": "Pin the BDM button to your toolbar. Its popup should say Connected to BDM. If it doesn't, restart your browser once."
+ },
+ {
+  "id": "08-add",
+  "part": "Part 3: Download files",
+  "title": "Add a download",
+  "image": "shots/add-download.png",
+  "rings": [
+   [
+    93.8,
+    3.5,
+    9.8,
+    5.5
+   ],
+   [
+    67.5,
+    73.9,
+    7.5,
+    5.2
+   ]
+  ],
+  "say": "To download a file, click Add Download, paste the link, and click Download. BDM names it and files it by type."
+ },
+ {
+  "id": "09-browser",
+  "part": "Part 3: Download files",
+  "title": "Download from your browser",
+  "image": "shots/confirm.png",
+  "rings": [
+   [
+    66.4,
+    69.4,
+    9.2,
+    5.2
+   ]
+  ],
+  "say": "Downloads you start in Chrome come to BDM automatically. Check the name and folder, then click Start Download. You can also right click any link, and choose Download link with BDM.",
+  "zoom": 1.7
+ },
+ {
+  "id": "10-window",
+  "part": "Part 3: Download files",
+  "title": "Watch it work",
+  "image": "shots/download-window.png",
+  "say": "Each download has its own window, with its speed, time left, and every connection. From here, you can pause, cancel, or set a speed limit."
+ },
+ {
+  "id": "11-complete",
+  "part": "Part 3: Download files",
+  "title": "When it's done",
+  "image": "shots/complete.png",
+  "rings": [
+   [
+    54.4,
+    77.5,
+    12.5,
+    16
+   ]
+  ],
+  "say": "When it finishes, BDM checks the file with Microsoft Defender. Click Open, or Open Folder.",
+  "maxw": 1100
+ },
+ {
+  "id": "12-panel-on",
+  "part": "Part 4: Download videos",
+  "title": "Turn on the video button",
+  "image": "../../../../../../../../../../../E:/Babarify Download Manager/website-assets/17-extension-options.png",
+  "crop": [
+   49,
+   73
+  ],
+  "rings": [
+   [
+    85.1,
+    80.6,
+    6,
+    12
+   ]
+  ],
+  "say": "To get a download button on videos, open the extension's options, and turn on Show Download With B D M on videos. Allow it when Chrome asks.",
+  "cap": "Open the extension's options and turn on Show \"Download With BDM\" on videos. Allow it when Chrome asks."
+ },
+ {
+  "id": "13-panel",
+  "part": "Part 4: Download videos",
+  "title": "Pick a quality",
+  "image": "../../../../../../../../../../../E:/Babarify Download Manager/website-assets/18-video-panel.png",
+  "rings": [
+   [
+    63.8,
+    13.9,
+    21,
+    5
+   ]
+  ],
+  "say": "A Download With B D M button now appears above videos. Click it, then pick a quality, or audio only.",
+  "cap": "A \"Download With BDM\" button now appears above videos. Click it, then pick a quality or audio only."
+ },
+ {
+  "id": "14-video",
+  "part": "Part 4: Download videos",
+  "title": "Or paste a video link",
+  "image": "shots/video-downloader.png",
+  "rings": [
+   [
+    66.2,
+    33,
+    9.8,
+    4.6
+   ],
+   [
+    67.5,
+    74.9,
+    7.8,
+    4.6
+   ]
+  ],
+  "say": "You can also click Video Downloader in BDM, paste a video's link, and click Find formats. Choose a quality, and click Download. Only download media you have the right to save.",
+  "zoom": 1.7
+ },
+ {
+  "id": "15-queue",
+  "part": "Part 5: More to explore",
+  "title": "Download overnight",
+  "image": "../../../../../../../../../../../E:/Babarify Download Manager/website-assets/10-queue-schedule.png",
+  "say": "Want big downloads to run overnight? Double click a queue, turn on Run on a schedule, and pick the times and days.",
+  "zoom": 1.7
+ },
+ {
+  "id": "16-batch",
+  "part": "Part 5: More to explore",
+  "title": "Download many files",
+  "image": "../../../../../../../../../../../E:/Babarify Download Manager/website-assets/09-batch-download.png",
+  "rings": [
+   [
+    65.7,
+    72.7,
+    10.5,
+    4.8
+   ]
+  ],
+  "say": "For many numbered files, click Batch and enter a pattern. BDM turns it into a list of links.",
+  "zoom": 1.7
+ },
+ {
+  "id": "17-outro",
+  "kind": "title",
+  "title": "Faster Downloads. More Possibilities.",
+  "sub": "babarify.com/babarify-download-manager",
+  "say": "That's it. Get Babarify Download Manager at babarify dot com. Faster downloads. More possibilities.",
+  "cap": "Get Babarify Download Manager at babarify.com"
+ }
+]

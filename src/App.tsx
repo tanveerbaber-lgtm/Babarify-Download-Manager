@@ -22,7 +22,7 @@ import { useDownloads, type BulkAction } from "./hooks/useDownloads";
 import { useQueues } from "./hooks/useQueues";
 import { useSettings } from "./hooks/useSettings";
 import { countByView, inView, isListView, LIST_VIEW_TITLES, OTHER_CATEGORY, type StatusView, type View } from "./lib/views";
-import { canCancel, canPause, canRedownload, canResume, eligible } from "./lib/actions";
+import { canCancel, canPause, canPreview, canRedownload, canResume, eligible } from "./lib/actions";
 import { formatSpeed } from "./lib/format";
 import type { AppError, BrowserMedia, BrowserProposal, Download, Priority, Queue } from "./lib/types";
 
@@ -200,6 +200,14 @@ export default function App() {
     }
   }
 
+  async function preview(d: Download) {
+    try {
+      await api.previewDownload(d.id);
+    } catch (err) {
+      setActionError((err as AppError).message);
+    }
+  }
+
   async function showInFolder(d: Download) {
     try {
       await api.showInFolder(d.id);
@@ -253,6 +261,7 @@ export default function App() {
     const priorities: [Priority, string][] = [[1, "High"], [0, "Normal"], [-1, "Low"]];
     return [
       { label: "Open", disabled: !one || one.status !== "completed", onSelect: () => one && openFile(one) },
+      { label: "Preview in Media Player", disabled: !one || !canPreview(one), onSelect: () => one && preview(one) },
       { label: "Details…", disabled: !one, onSelect: () => one && openWindow(one) },
       { label: "Show in Folder", disabled: !one, onSelect: () => one && showInFolder(one) },
       { label: one ? "Copy Link" : `Copy ${sel.length} Links`, onSelect: () => copyLinks(sel) },

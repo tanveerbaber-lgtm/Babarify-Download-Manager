@@ -76,6 +76,11 @@ export const api = {
   clearFinished: () => call<string[]>("clear_finished"),
   openDownload: (id: string) => call<void>("open_download", { id }),
   showInFolder: (id: string) => call<void>("show_in_folder", { id }),
+  /** Whether Babarify Media Player is installed. */
+  getMediaPlayer: () => call<boolean>("get_media_player"),
+  /** Plays the file, or the part downloaded so far, in Babarify Media Player. */
+  previewDownload: (id: string) => call<void>("preview_download", { id }),
+  openMediaPlayerPage: () => call<void>("open_media_player_page"),
   fileSha256: (id: string) => call<string>("file_sha256", { id }),
   openDownloadWindow: (id: string) => call<void>("open_download_window", { id }),
   openLegalDocument: (document: "license" | "privacy" | "notices") => call<void>("open_legal_document", { document }),

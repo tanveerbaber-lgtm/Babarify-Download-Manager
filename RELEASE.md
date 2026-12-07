@@ -70,6 +70,21 @@ If automatic updates are added later, they must be signed end to end:
 yt-dlp, FFmpeg and Deno already update through GitHub releases, checked against GitHub's SHA-256 digests (see
 THIRD_PARTY.md).
 
+## Publishing on GitHub and counting downloads
+
+GitHub counts each download of a release file, which is how BDM downloads are counted (`npm run stats`); BDM itself
+sends nothing. A file's count **restarts at 0 when the file is replaced**, so:
+
+- **Every new version gets its own release** (`v1.0.1`, `v1.1.0`, …). Don't replace files in an older release; fix a
+  broken upload by publishing the next patch version instead.
+- **From the next release on, use file names without the version**, so the website's links never change:
+  `BabarifyDownloadManager_x64-setup.exe`, `BabarifyDownloadManager_browser-extension.zip` and `SHA256SUMS.txt`.
+  `https://github.com/tanveerbaber-lgtm/Babarify-Download-Manager-BDM/releases/latest/download/<name>` then always
+  serves the newest version. Give the website chat the new links and checksum once, with that first release; after
+  that, only the checksum and version on the page change.
+- `v1.0.0` keeps its versioned names until then, because babarify.com links to them.
+- Counts since 2026-11-14 only: the `v1.0.0` files were replaced then, which reset their earlier counts.
+
 ## Release checklist
 
 Tick each line for every release (results go in RESULTS.md):
@@ -86,4 +101,4 @@ Tick each line for every release (results go in RESULTS.md):
 - [ ] Uninstall: program, shortcuts and browser registration removed; downloads untouched; app data removed only if
       ticked.
 - [ ] LICENSE, PRIVACY and THIRD_PARTY_NOTICES open from Settings → About.
-- [ ] Tag the release in git and publish the installer.
+- [ ] Tag the release in git and publish the installer as a **new** GitHub release with version-free file names.

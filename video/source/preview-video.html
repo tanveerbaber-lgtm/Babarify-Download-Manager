@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Throwaway preview with sample data for the how-to video (not part of the app or the build). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Babarify Download Manager</title>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const now = Date.now();
+      const done = params.get("done") === "1";
+      const mk = (i, name, status, total, got, cat, extra = {}) => ({
+        id: `00000000-0000-4000-8000-00000000000${i}`, kind: "file", url: `https://download.example.org/${encodeURIComponent(name)}`,
+        fileName: name, title: null, mediaOptions: null, destinationDir: "C:\\Users\\You\\Downloads\\" + (cat ?? ""),
+        status, totalBytes: total, downloadedBytes: got, errorMessage: null, createdAt: now - i * 3600e3, updatedAt: now,
+        completedAt: status === "completed" ? now - i * 3000e3 : null, finalUrl: "https://download.example.org/x",
+        savedPath: status === "completed" ? `C:\\Users\\You\\Downloads\\${cat}\\${name}` : null, resumable: true, expectedSha256: null,
+        referrer: null, queueId: "main", priority: 0, position: i, category: cat ? cat.toLowerCase() : null, speedLimit: null,
+        autoRetries: 0, retryAt: null, scanResult: status === "completed" ? "clean" : null, ...extra,
+      });
+      const downloads = [
+        done ? mk(1, "Big Buck Bunny - Blender Open Movie.mp4", "completed", 512e6, 512e6, "Videos") : mk(1, "Big Buck Bunny - Blender Open Movie.mp4", "downloading", 2140e6, 820e6, "Videos"),
+        mk(2, "ubuntu-26.04-desktop-amd64.iso", "downloading", 6100e6, 2380e6, "Compressed"),
+        mk(3, "blender-5.0-windows-x64.msi", "downloading", 386e6, 121e6, "Programs"),
+        mk(4, "Big Buck Bunny 1080p.mp4", "paused", 692e6, 305e6, "Videos"),
+        mk(5, "Podcast - Episode 42.mp3", "completed", 64e6, 64e6, "Music"),
+        mk(6, "Annual Report 2026.pdf", "completed", 12.4e6, 12.4e6, "Documents"),
+      ];
+      const settings = { theme: "light", defaultDownloadDir: "C:\\Users\\You\\Downloads", maxConcurrentDownloads: 3, segmentsPerDownload: 8,
+        confirmBeforeRemove: true, autoUpdateYtDlp: true, showOnBrowserAdd: true, speedLimitKbps: 0, maxRetries: 5, autoRetryCount: 2,
+        autoRetryDelayMinutes: 5, sortIntoCategories: true, notifyOnComplete: true, notifyOnFailure: true, whenAllDone: "nothing",
+        duplicateAction: "add", allowLocalNetwork: false, confirmBrowserDownloads: true, showDownloadWindow: true,
+        closeToTray: true, startWithWindows: true, offerCopiedLinks: true, scanDownloads: true, embedChapters: true, embedThumbnail: true,
+        downloadSubtitles: false, subtitleLanguages: "en", automaticSubtitles: false };
+      const queues = [
+        { id: "main", name: "Main", schedule: { enabled: false, start: "00:00", stop: null, days: [0,1,2,3,4,5,6] }, running: true, sortOrder: 0 },
+        { id: "q2", name: "Overnight", schedule: { enabled: true, start: "01:00", stop: "07:00", days: [0,1,2,3,4] }, running: false, sortOrder: 1 },
+      ];
+      const categories = ["Videos", "Music", "Documents", "Compressed", "Programs"].map((n, i) => ({ id: n.toLowerCase(), name: n, extensions: ["mp4"], folder: null, sortOrder: i }));
+      const q = (height, label, fps, mp4, mkv) => ({ height, label, fps, estimatedBytes: mp4, estimatedBytesBest: mkv });
+      const mediaInfo = { kind: "video", url: "https://video.example.com/big-buck-bunny", title: "Big Buck Bunny - Blender Open Movie",
+        uploader: "Blender", duration: 629, site: "Example Video", license: null, isLive: false, drmProtected: false,
+        qualities: [q(2160, "2160p (4K)", 24, 2140e6, 2610e6), q(1080, "1080p", 24, 512e6, 598e6), q(720, "720p", 24, 236e6, 270e6), q(480, "480p", 24, 118e6, 131e6)],
+        audio: { bitrateKbps: 129, estimatedBytes: 10.2e6 }, formats: [], entries: [], entriesTruncated: false };
+      const ready = params.get("tools") === "ok";
+      const tool = (kind, name, purpose, required) => ({ kind, name, purpose, required, source: ready ? "managed" : "missing", path: ready ? "x" : null, version: ready ? "1" : null });
+      const answers = { list_downloads: downloads, get_settings: settings, list_queues: queues, list_categories: categories,
+        get_app_info: { name: "bdm", version: "1.0.0", dataDir: "C:/Users/You/AppData/Roaming/com.babarify.bdm", schemaVersion: 6 },
+        get_media_tools: [tool("ytDlp", "yt-dlp", "Reads video and audio from websites", true), tool("ffmpeg", "FFmpeg", "Joins video and audio, converts audio", true), tool("deno", "Deno", "Helps yt-dlp with some sites", false)],
+        get_browser_integration: [{ browser: "chrome", name: "Google Chrome", registered: true, hostFound: true }, { browser: "edge", name: "Microsoft Edge", registered: true, hostFound: true }],
+        check_media_tool_updates: [], suggest_file_name: "LibreOffice_26.2_Win_x86-64.msi", find_duplicate: null, analyze_media: mediaInfo, disk_free_space: 412e9, take_startup_requests: [] };
+      const handlers = {};
+      let cb = 0;
+      window.__TAURI_INTERNALS__ = {
+        metadata: { currentWindow: { label: params.get("window") === "download" ? "download-" + downloads[0].id : "main" } },
+        transformCallback: (fn) => { const id = ++cb; window["__cb" + id] = fn; return id; },
+        invoke: async (cmd, args) => {
+          if (cmd === "plugin:event|listen") { (handlers[args.event] ??= []).push(window["__cb" + args.handler]); return args.handler; }
+          if (cmd.startsWith("plugin:")) return null;
+          return cmd in answers ? structuredClone(answers[cmd]) : null;
+        },
+      };
+      window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => {} };
+      const emit = (event, payload) => (handlers[event] ?? []).forEach((h) => h({ event, payload, id: 0 }));
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const click = (sel, text) => [...document.querySelectorAll(sel)].find((b) => !text || b.textContent.includes(text))?.click();
+      const type = (sel, value) => { const el = document.querySelector(sel); if (!el) return; Object.getOwnPropertyDescriptor(el.constructor.prototype, "value").set.call(el, value); el.dispatchEvent(new Event("input", { bubbles: true })); };
+      addEventListener("load", async () => {
+        await wait(400);
+        const live = done ? [[1, 6.8e6, 6100e6, 2380e6, 547], [2, 3.1e6, 386e6, 121e6, 85]] : [[0, 9.6e6, 2140e6, 820e6, 128], [1, 6.8e6, 6100e6, 2380e6, 547], [2, 3.1e6, 386e6, 121e6, 85]];
+        const segs = Array.from({ length: 8 }, (_, i) => ({ start: i * 267.5e6, len: 267.5e6, done: [131e6, 104e6, 97e6, 118e6, 86e6, 99e6, 108e6, 77e6][i] }));
+        const tick = (k) => { for (const [i, speed, total, got, eta] of live) emit("download:progress", { id: downloads[i].id, downloadedBytes: got, totalBytes: total, speed: k === 0 ? speed * 1.18 : speed, etaSeconds: eta, connections: 8, stage: null, segments: i === 0 ? segs : undefined }); };
+        for (let k = 0; k < 4; k++) { tick(k); await wait(150); }
+        setInterval(() => tick(3), 400);
+        if (params.get("open") === "confirm") emit("browser:confirm", { kind: "file", url: "https://download.example.org/LibreOffice_26.2_Win_x86-64.msi", fileName: "LibreOffice_26.2_Win_x86-64.msi", size: 362e6, referrer: "https://www.example.org/download", category: "programs", title: null, options: null, label: null, duplicate: null, resumeCandidate: null });
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

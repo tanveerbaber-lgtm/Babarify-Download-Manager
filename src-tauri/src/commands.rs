@@ -703,7 +703,7 @@ pub async fn open_download_window(id: String, app: tauri::AppHandle, state: Stat
     let window = tauri::WebviewWindowBuilder::new(&app, &label, tauri::WebviewUrl::App("index.html".into()))
         .title(d.title.as_deref().unwrap_or(&d.file_name))
         // Tall enough for the speed meter, the details and the first connections.
-        .inner_size(560.0, 500.0)
+        .inner_size(560.0, 320.0)
         // Low enough for the compact "Download Complete" summary.
         .min_inner_size(440.0, 200.0)
         .resizable(true)
@@ -726,7 +726,7 @@ pub async fn fit_download_window(height: f64, window: tauri::WebviewWindow) -> A
     let scale = window.scale_factor().map_err(|e| AppError::Internal(e.to_string()))?;
     let width = window.inner_size().map_err(|e| AppError::Internal(e.to_string()))?.width as f64 / scale;
     window
-        .set_size(tauri::LogicalSize::new(width, height.clamp(200.0, 500.0)))
+        .set_size(tauri::LogicalSize::new(width, height.clamp(200.0, 760.0)))
         .map_err(|e| AppError::Internal(format!("couldn't resize the window: {e}")))
 }
 
@@ -977,6 +977,47 @@ pub async fn open_download(id: String, app: tauri::AppHandle, state: State<'_, A
     app.opener()
         .open_path(path.to_string_lossy(), None::<&str>)
         .map_err(|e| AppError::Io(format!("couldn't open the file: {e}")))
+}
+
+/// Whether Babarify Media Player is installed, for showing Preview.
+#[tauri::command]
+pub async fn get_media_player() -> AppResult<bool> {
+    Ok(crate::media_player::find().is_some())
+}
+
+/// Plays a video or audio download in Babarify Media Player: the finished file, or what has arrived so far.
+/// Without the player a finished file opens in the default app; a download in progress can't be previewed.
+#[tauri::command]
+pub async fn preview_download(id: String, app: tauri::AppHandle, state: State<'_, AppState>) -> AppResult<()> {
+    let d = downloads::require(&*state.db()?, validate_id(&id)?)?;
+    if !crate::media_player::is_media_name(&d.file_name) {
+        return Err(AppError::Validation("Preview is for video and audio files.".into()));
+    }
+    let Some(file) = crate::media_player::source(&d) else {
+        return Err(AppError::NotFound(if d.status == DownloadStatus::Completed {
+            "The file isn't there any more. It may have been moved or deleted.".into()
+        } else {
+            "Nothing has arrived yet to preview. Try again in a moment.".into()
+        }));
+    };
+    match crate::media_player::find() {
+        Some(player) => crate::media_player::open(&player, &file).map_err(|e| AppError::Io(format!("couldn't start Babarify Media Player: {e}"))),
+        None if d.status == DownloadStatus::Completed => app
+            .opener()
+            .open_path(file.to_string_lossy(), None::<&str>)
+            .map_err(|e| AppError::Io(format!("couldn't open the file: {e}"))),
+        None => Err(AppError::NotFound(
+            "Install Babarify Media Player to watch downloads while they're still downloading.".into(),
+        )),
+    }
+}
+
+/// Opens Babarify Media Player's page in the default browser.
+#[tauri::command]
+pub async fn open_media_player_page(app: tauri::AppHandle) -> AppResult<()> {
+    app.opener()
+        .open_url(crate::media_player::PAGE_URL, None::<&str>)
+        .map_err(|e| AppError::Io(format!("couldn't open the Babarify Media Player page: {e}")))
 }
 
 /// Shows a finished file (or, failing that, the destination folder) in Explorer.

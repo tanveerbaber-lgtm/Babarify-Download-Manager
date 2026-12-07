@@ -4,9 +4,9 @@ import { formatSpeed } from "../lib/format";
 /** Round scale maximums in MB/s; a meter's scale is the first one above its peak. */
 const SCALES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
 const MB = 1024 * 1024;
-/** Babarify blue to green, the logo's gradient direction. */
-const FROM = [0x25, 0x63, 0xeb];
-const TO = [0x10, 0xb9, 0x81];
+/** Emerald to gold, the logo's colours. */
+const FROM = [0x10, 0xb9, 0x81];
+const TO = [0xfa, 0xcc, 0x15];
 
 function colors(count: number): string[] {
   return Array.from({ length: count }, (_, i) => {

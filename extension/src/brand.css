@@ -1,28 +1,32 @@
 /* Brand tokens shared by the popup and options pages (see the app's brand guide). */
 :root {
-  --blue: #2563eb;
+  /* Midnight emerald and gold (the logo's colours). --blue keeps its name for the
+     accent used across the pages; it's emerald now. */
+  --blue: #0f7a52;
   --green: #10b981;
-  --navy: #0f172a;
-  --gray: #64748b;
-  --light-gray: #e2e8f0;
-  --bg: #ffffff;
-  --surface: #f8fafc;
-  --text: #0f172a;
-  --text-2: #334155;
+  --gold: linear-gradient(180deg, #f8e58c 0%, #e0b93c 45%, #b8860b 100%);
+  --navy: #03110c;
+  --gray: #557a6a;
+  --light-gray: #cfe6da;
+  --bg: #f7fbf9;
+  --surface: #eef7f2;
+  --text: #0b2a1f;
+  --text-2: #24473a;
   --danger: #dc2626;
-  --gradient: linear-gradient(90deg, var(--blue), var(--green));
+  --gradient: linear-gradient(90deg, #10b981, #facc15);
   color-scheme: light;
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f172a;
-    --surface: #131c31;
-    --text: #e2e8f0;
-    --text-2: #b4c0d3;
-    --light-gray: #243049;
-    --gray: #8391a8;
+    --blue: #34d399;
+    --bg: #04150f;
+    --surface: #0a2a20;
+    --text: #d1fae5;
+    --text-2: #a7d7c0;
+    --light-gray: rgba(52, 211, 153, 0.22);
+    --gray: #7fae98;
     color-scheme: dark;
   }
 }
@@ -39,8 +43,9 @@ body {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  background: var(--navy);
-  color: #fff;
+  background: linear-gradient(90deg, #072219, #03110c);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  color: #fde68a;
 }
 
 .brand-name {
@@ -51,7 +56,7 @@ body {
 
 .brand-sub {
   font-size: 11px;
-  color: #94a3b8;
+  color: #a7d7c0;
 }
 
 .button {
@@ -61,21 +66,28 @@ body {
   gap: 6px;
   min-height: 32px;
   padding: 0 12px;
-  border: 1px solid #cfdcfb;
+  border: 1px solid #d9c27a;
   border-radius: 999px;
-  background: #f3f7ff;
-  color: #1d4ed8;
+  background: transparent;
+  color: #6b4f00;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
-/* Brandboard primary: blue gradient pill. */
+/* Primary: polished gold pill. */
 .button.primary {
   border-color: transparent;
-  background: linear-gradient(90deg, #2563eb, #0ea5e9);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
-  color: #fff;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #2b1d02;
+}
+
+@media (prefers-color-scheme: dark) {
+  .button:not(.primary) {
+    border-color: rgba(212, 175, 55, 0.5);
+    color: #fde68a;
+  }
 }
 
 .button:disabled {
@@ -108,7 +120,7 @@ body {
 }
 
 .switch:checked {
-  background: var(--blue);
+  background: linear-gradient(90deg, #10b981, #34d399);
 }
 
 .switch:checked::after {
@@ -124,7 +136,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid #d4af37;
   outline-offset: 2px;
 }
 

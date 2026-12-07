@@ -32,3 +32,10 @@ src-tauri/binaries/
 
 # UI preview screenshots (local only)
 preview-screenshots/
+
+# Local preview pages and video render output (rebuilt from video/ sources)
+.preview/
+video/promo/probe/
+video/**/*.mp4
+video/promo/music.wav
+/extension.zip

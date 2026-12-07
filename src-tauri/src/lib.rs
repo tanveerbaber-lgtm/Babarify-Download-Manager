@@ -11,6 +11,7 @@ mod db;
 mod engine;
 mod error;
 mod media;
+mod media_player;
 mod models;
 mod net_guard;
 mod request_headers;
@@ -377,6 +378,9 @@ pub fn run() {
             commands::clear_finished,
             commands::open_download,
             commands::show_in_folder,
+            commands::get_media_player,
+            commands::preview_download,
+            commands::open_media_player_page,
             commands::file_sha256,
             commands::bulk_action,
             commands::open_download_window,

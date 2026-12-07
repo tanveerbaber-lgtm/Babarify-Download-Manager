@@ -981,3 +981,210 @@ Measured on this PC with the Sprite Fright video on YouTube (yt-dlp 2026.10.21 s
   1.0.1 zip for Edge (`08cf65f5850d5ee4f5a0842450e814949459ebe374232dc1e35fc5d968a53752`, with the development key),
   new SHA256SUMS and notes. All three public downloads were fetched and match. The `v1.0.0` tag wasn't moved (it
   needs a force-push, blocked earlier); the website prompt can now be sent.
+
+## Counting BDM downloads (2026-11-15)
+
+- `npm run stats` (`scripts/download-stats.mjs`) lists each GitHub release file's download count and totals for the
+  installer and the Edge extension. Nothing is added to the app; it uses GitHub's public counts.
+- First run: installer 6, Edge extension 4, counted since the files were replaced on 2026-11-14 (replacing a file
+  resets its count; one of each was my own check after uploading).
+- RELEASE.md: each version gets its own release and, from the next one, version-free file names so the website's
+  `releases/latest/download/...` links never change and counts aren't reset.
+
+## Gold and green logo (2026-12-06)
+
+- New logo from `assets/New Branding/BDM Logo Gold Green.jpg` (a gold download arrow on a green badge with gold
+  rings), cut out round with transparent corners into `assets/brand/bdm-app-icon.png`.
+- Regenerated the Windows icons and installer icon (ICO 16–256 px), `public/logo.png` (sidebar, splash, dialogs,
+  download window) and the extension's 16/32/48/128 icons (toolbar and popup header).
+- Not changed: the app's blue colour scheme.
+- Checked: icon sizes on light and dark backgrounds, 14 extension tests, ICO contents. Not built into an installer,
+  not uploaded to the Chrome Web Store, not committed.
+- "Download With BDM" button on videos: its logo is now the gold download arrow (`assets/New Branding/BDM Popup
+  Arrow Gold.jpg`, cut out on transparent, 72 px inline, shown at 18 px with a faint gold glow), replacing the blue "B".
+  The extension's toolbar and menu icons stay the gold-and-green badge. Checked: rendered on dark and light videos and
+  with the menu open (`store-assets/video-button-preview.png`), syntax check, 14 extension tests. Reaches store users
+  only with extension 1.0.2.
+- The FAST badge was removed from the video button (user's request); the button now sits 8 px in from the video's top
+  and right edges.
+- The gold arrow in the video button is larger (21 px, was 18) and brighter, with a dark outline and a stronger gold glow,
+  so it stands out on dark and light videos.
+- Then sized to 17 px so it sits inside the button's border, keeping the brighter gold, dark outline and glow.
+
+## Extension 1.0.2 ready for the Chrome Web Store (2026-12-06)
+
+- Version 1.0.2: gold-and-green badge as the toolbar/menu icon; gold download arrow (17 px, bright with a dark outline
+  and glow) in the "Download With BDM" button; FAST badge removed; button 8 px inside the video's top-right corner.
+- `store-assets/bdm-extension-1.0.2-store.zip` (89,728 bytes, SHA-256
+  `7fcaff1c6bb39b526dcd2988151d556e9e6883d7fc160685fcc84062a27fb5dd`) replaces the 1.0.1 zip: manifest at the root,
+  version 1.0.2, no `key`, no tests. Loads in a fresh Chrome profile with its service worker running. 14 tests pass.
+- Store images updated: screenshot 1 (new button with menu), screenshot 2 (badge icon in the popup), promo tile and
+  marquee (badge logo, gold tagline). Screenshots 3–5 and the marquee's app picture still show the blue "B" in BDM's
+  sidebar, matching the BDM installer that is public now.
+
+## Midnight emerald and gold everywhere (2026-12-06)
+
+- User chose colour shuffle S5 (from six options) for BDM and the extension.
+- App: `src/styles/theme-emerald.css`, loaded last. Dark theme is S5 (near-black emerald panels, mint edges, metallic
+  gold main buttons, emerald-to-gold progress); the light theme is its daylight twin (mint-white panels, the same gold
+  buttons, emerald accents). Sidebar, tabs, switches, status chips, totals icons, the download window, its progress
+  ring and the LED meters (now emerald to gold) all follow.
+- Download window made compact: details (connections) hidden until "Show Details"; smaller ring, title and readout;
+  tighter spacing. The window sizes itself to what it shows (420 px tall to start, up to 760 px with details).
+- Extension: popup and options pages (`brand.css`) in S5 with gold primary buttons, emerald accents; the video
+  button's border, glow, menu, tags and quality badges in emerald and gold.
+- Checked with sample data: main window (both themes), New Download, Settings, the download window (both themes), the
+  summary, the popup (both schemes). `tsc`, `vite build` and 14 extension tests pass. `cargo check` could not run: this shell can't find the Windows resource compiler (RC.EXE), which earlier builds found; the Rust change is two numbers (window height 420, fit limit 760). Not checked in
+  the installed app; not built, released or uploaded; not committed.
+
+## Simpler download window (2026-12-06)
+
+- Removed from the download window: the Progress / Speed Limit / When Done tabs, the Show/Hide Details button and the
+  "Connections and their progress" map and table. The window now shows the progress ring, speed meter, the info card
+  and Pause/Resume and Cancel, and sizes itself to that.
+- Still available elsewhere: per-download speed limits (right-click menu, New Download dialog, Settings) and "When
+  all downloads finish" (Settings). The completion summary still shows by default.
+- Unused styles for the removed parts deleted from `download-window.css` and `theme-emerald.css`.
+- Extra space below the buttons fixed: the window measured its stretched body (always the window's own height), so it
+  never shrank. It now measures where the content ends (313 px with sample data) and opens at 320 px instead of 420.
+- Checked with sample data in both themes at the fitted size; `tsc` and `vite build` pass. Not checked in the
+  installed app; not built, released or committed.
+
+## Final 1.0.2 extension package and build attempt (2026-12-06)
+
+- Extension repacked with the emerald and gold colours: `store-assets/bdm-extension-1.0.2-store.zip` (89,941 bytes,
+  SHA-256 `a086414027adf2ad294c8b054694cc5bccaf0de9e8c4907b96c4a5ec556a4da2`) replaces the earlier 1.0.2 zip. Manifest
+  at the root, version 1.0.2, no `key`, 20 entries. 14 extension tests pass. Not uploaded.
+- Installer not built: `npm run tauri build` stops at the native host's resource step ("RC.EXE" not found). The Windows
+  SDK tools are missing from this PC (`C:\Program Files (x86)\Windows Kits\10` has only `UnionMetadata`), so the
+  Windows 10/11 SDK must be reinstalled (Visual Studio Installer → Desktop development with C++ → Windows SDK) before
+  building.
+
+## Store images in emerald and gold (2026-12-06)
+
+- All Chrome Web Store images remade in the new design: screenshots 1–5 (1280×800 JPG), the 440×280 promo tile, the
+  1400×560 marquee, and `video-button-preview.png`. Emerald-black backgrounds with a gold glow, gold rules under the
+  headlines, gold-edged frames.
+- Pictures come from the current code: the real popup with a stand-in browser API (connected to BDM 1.0.0, capture on,
+  two media items), the video button from `video-panel.js`'s own styles, and BDM's dark theme with sample data (New
+  Download, the download list, the simplified download window). File names unchanged, so `LISTING.md` still applies.
+- Not uploaded.
+
+## Video preview in Babarify Media Player (2026-12-06)
+
+- New `src-tauri/src/media_player.rs` and three commands (`get_media_player`, `preview_download`,
+  `open_media_player_page`), declared in `build.rs` and allowed in `capabilities/main.json`.
+- Preview button in the download window for video and audio (enabled once anything has arrived); Play replaces
+  Open on the completed summary for media; "Preview in Media Player" in the list's right-click menu.
+- Plays the finished file, or the part on disk while downloading: the `.bdmpart` file (its start arrives first, so
+  most MP4/MKV/WebM files play from the beginning) or the biggest whole-format part in yt-dlp's work folder.
+- The player is found from its installer's uninstall entry (AppId `{6C6E6628-…}`), then
+  `%LOCALAPPDATA%\Programs\Babarify Media Player` and Program Files. Without it a finished file opens in the
+  default app; a download in progress shows "Install Babarify Media Player…" with a "Get Babarify Media Player" link
+  (https://babarify.com/babarify-media-player, not checked live).
+- Right-click menus and toasts restyled in emerald and gold (they were still navy in the dark theme).
+- Checked in the sample-data preview: window (both themes), completed summary, no-player message, the menu. `tsc`
+  and `vite build` pass. `cargo test`: 199 passed, 0 failed (includes the 2 new preview tests), no warnings.
+  Not checked in the installed app.
+
+## Installer built (2026-12-06)
+
+- Build tools restored by the user: Windows SDK 10.0.26100 and VS 2022 C++ Build Tools (MSVC 14.44), both via winget.
+- `npm run tauri build` (TEMP on `E:\BDM Build Temp`): `src-tauri/target/release/bundle/nsis/Babarify Download
+  Manager_1.0.0_x64-setup.exe`, 3,832,828 bytes, SHA-256
+  `9f3ea65f882dfbf0ecefb967bd0ca0cb75666a744f5aa0753a665833241a0ff8`. Contains the emerald and gold design, the
+  simpler download window and video preview. Not installed, released or committed.
+- Installed on this PC (2026-12-06, run from the user's terminal): `%LOCALAPPDATA%\Babarify Download Manager\bdm.exe`,
+  9,811,968 bytes, contains the preview command, the player's AppId and page address; differs from
+  `target/release/bdm.exe` only in the 3-byte bundle-type marker. BDM started from it at 21:36. Features not yet
+  tried by hand.
+
+## Download window never scrolls (2026-12-06)
+
+- In the installed app a video's status ("Downloading stream 1 of 2") wrapped onto two lines and the window showed a
+  scroll bar: it was fitted once and not again. It now refits whenever its content changes size (ResizeObserver),
+  and its body never scrolls. Preview test: wrapping the status grew the window from 313 to 344 px.
+- Installer rebuilt: 3,833,839 bytes, SHA-256 `7a48aaa99aef5a7be76e75fe8cbef3c0fc0945edc46000ed0563db44a0cca7fe`.
+  Started in the user's terminal to install over the current copy.
+- Confirmed by the user in the installed app: no scroll bar any more.
+
+## Global promo video (2026-12-06)
+
+- `video/BDM-promo-global-1080p.mp4`: 76.8 s, 1920×1080, 30 fps, H.264 + AAC, 24.3 MB, loudness -13.6 LUFS.
+  English text on screen with music and no voice.
+- Ten scenes on the music's bar lines:
+  1. Logo intro.
+  2. "Download faster."
+  3. The main window, dark then light.
+  4. The download window.
+  5. One click on any video, from the extension's real video menu.
+  6. Watch while downloading in Babarify Media Player.
+  7. The browser extension (Chrome and Edge).
+  8. Safe, private, yours.
+  9. Feature wall.
+  10. End card with babarify.com/babarify-download-manager.
+- Source in `video/promo/`. To make it again:
+  - `node capture-assets.mjs` for the app screenshots.
+  - `python music.py` for the music.
+  - `node render.mjs <chrome.exe>` for the video.
+- The music is original, made by `music.py`. The player shot shows Big Buck Bunny (CC-BY, Blender Foundation), from
+  the player's handover pack. Not uploaded or committed.
+- YouTube metadata in `video/YOUTUBE.md`: title, description with five chapters (each at least 10 s, as YouTube
+  requires), the Big Buck Bunny credit, tags (under 500 characters) and upload settings. Thumbnail:
+  `video/thumbnail.jpg`, 1280×720, taken from the end card.
+
+## BDM page address (2026-12-06)
+
+- The BDM page is now `https://babarify.com/babarify-download-manager`, and its privacy page is
+  `https://babarify.com/babarify-download-manager/privacy`. The old `/bdm` addresses redirect to them (301, checked).
+- Changed in:
+  - The promo video's end card. Its button is smaller so the longer address fits.
+  - `video/YOUTUBE.md`.
+  - `store-assets/LISTING.md`: the description and the privacy policy URL.
+  - The how-to video's source (`scenes.json`, `video-capture.mjs`) and its `.srt` captions.
+- The app and the extension don't link to this page, so they need no rebuild.
+- Not changed:
+  - The website prompts (`WEBSITE_*.md`), which record what was sent.
+  - The how-to video's MP4, which still shows the old address until it is rendered again.
+- Promo rendered again with the new address: 76.8 s, 24,378,905 bytes. Thumbnail `video/thumbnail.jpg` remade from
+  the new end card.
+
+## Promo: current Babarify Media Player (2026-12-06)
+
+- Scene 6 now shows the installed Babarify Media Player 0.12.0.9, which the user had pointed out is newer than the
+  handover screenshot. To capture it:
+  - Cut the Big Buck Bunny frame from the old screenshot.
+  - Make a 9:56 clip of it.
+  - Open the clip in the player and capture the player window at 3840×2040.
+  - Save the capture as `video/promo/assets/media-player.png`.
+- The mock download is now "Big Buck Bunny - Blender Open Movie.mp4" (was Sprite Fright), so the download window and
+  the player show the same film. It is set in `video/source/preview-video.html` and `capture-assets.mjs`. All app
+  screens were captured again.
+- Rendered again: 76.8 s, 24369817 bytes; thumbnail remade.
+
+## Website handover package completed (2026-12-06)
+
+Folder: `E:\Babarify Download Manager Files\Babarify-Website-Handover-Babarify-Download-Manager`. The previous version is backed up beside it as `...-2026-11-28-backup.zip`.
+
+- **Screenshots:** 27 screenshots (01–27) at full size, plus web copies 1920 px wide. They cover:
+  - the main window, new download, video, batch, queue and browser screens;
+  - every settings page, in light and dark;
+  - the download window, the completed download, the right-click menu and the copied-link offer;
+  - the extension popup in both themes, the on-video button, and the preview playing in Babarify Media Player.
+
+  Screenshot 27 is a real capture. The others are the app's own interface code rendered with sample data, and screenshot-index.md says so.
+- **Graphics:**
+  - the hero image and the social-share image;
+  - 7 feature graphics;
+  - diagrams of how the parts connect and of the install steps;
+  - 3 screenshots with numbered labels;
+  - the app icon at 512 and 1024 px;
+  - the promo video, its thumbnail and the YouTube text.
+- **Text:**
+  - The features list matches the current build: 31 entries, 23 of them finished.
+  - All page text, SEO, version details, the review, the developer handover notes and the JSON files are updated.
+  - The links point to `babarify.com/babarify-download-manager`.
+  - COMPLETION-REPORT.md is rewritten.
+- **PDFs** rebuilt: complete-product-documentation, technical-review-report and screenshot-gallery.
+- **Checks:** all 5 JSON files parse, and every screenshot path listed in screenshots.json exists.
+- **Open:** the website describes the current build. GitHub still serves the 14 Nov installer and the older Edge zip, so publish the new installer before the page goes live. Nothing is uploaded or committed.

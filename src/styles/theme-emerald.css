@@ -1,0 +1,397 @@
+/* ---------- Midnight emerald and gold (S5, 2026-12-06) ----------
+   The new logo's colours everywhere: near-black emerald panels with a mint
+   edge, metallic gold main buttons, emerald-to-gold progress. Dark theme is
+   S5 itself; the light theme is its daylight twin (soft mint-white panels,
+   the same gold buttons and emerald accents). Loaded last, so it wins over
+   app.css, theme-2026.css and download-window.css. */
+:root {
+  --em-gold: linear-gradient(180deg, #f8e58c 0%, #e0b93c 45%, #b8860b 100%);
+  --em-gold-text: #2b1d02;
+  --em-gold-glow: 0 0 12px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --em-progress: linear-gradient(90deg, #10b981, #34d399 45%, #facc15);
+  --em-tab-line: linear-gradient(90deg, #34d399, #facc15);
+
+  --brand: #0f7a52;
+  --brand-strong: #0b5f40;
+  --brand-soft: rgba(16, 185, 129, 0.12);
+  --brand-gradient: var(--em-progress);
+  --bg: #f4faf7;
+  --surface: #ffffff;
+  --surface-2: #f2f9f5;
+  --border: #cfe6da;
+  --border-strong: #b5d6c5;
+  --text: #0b2a1f;
+  --text-2: #24473a;
+  --text-3: #557a6a;
+  --hover: rgba(16, 122, 82, 0.06);
+  --selected: rgba(212, 175, 55, 0.16);
+  --focus: 0 0 0 3px rgba(212, 175, 55, 0.4);
+
+  --sidebar: #061a13;
+  --sidebar-border: rgba(52, 211, 153, 0.14);
+  --sidebar-active: rgba(212, 175, 55, 0.25);
+
+  --btn-soft: #ffffff;
+  --btn-soft-hover: rgba(212, 175, 55, 0.12);
+  --btn-soft-border: #d9c27a;
+  --btn-soft-text: #6b4f00;
+  --icon-soft: #e8f5ee;
+  --track: #dcefe5;
+
+  --ui-page: linear-gradient(180deg, #f7fbf9 0%, #eef7f2 100%);
+  --ui-bar: #ffffff;
+  --ui-bar-text: #0b2a1f;
+  --ui-bar-icon: #557a6a;
+  --ui-primary: var(--em-gold);
+  --ui-primary-glow: var(--em-gold-glow);
+  --ui-input-bg: #ffffff;
+  --ui-icon: #0f7a52;
+  --ui-tab-glow: 0 0 10px rgba(250, 204, 21, 0.6);
+}
+
+:root[data-theme="dark"] {
+  --brand: #34d399;
+  --brand-strong: #6ee7b7;
+  --brand-soft: rgba(52, 211, 153, 0.14);
+  --bg: #04150f;
+  --surface: #0a2a20;
+  --surface-2: #0d3226;
+  --border: rgba(52, 211, 153, 0.2);
+  --border-strong: rgba(52, 211, 153, 0.36);
+  --text: #d1fae5;
+  --text-2: #a7d7c0;
+  --text-3: #7fae98;
+  --hover: rgba(52, 211, 153, 0.07);
+  --selected: rgba(212, 175, 55, 0.18);
+  --focus: 0 0 0 3px rgba(212, 175, 55, 0.45);
+
+  --sidebar: #03110c;
+
+  --btn-soft: rgba(6, 40, 30, 0.9);
+  --btn-soft-hover: rgba(212, 175, 55, 0.14);
+  --btn-soft-border: rgba(212, 175, 55, 0.5);
+  --btn-soft-text: #fde68a;
+  --icon-soft: rgba(52, 211, 153, 0.14);
+  --track: rgba(52, 211, 153, 0.14);
+
+  --ui-page: radial-gradient(120% 80% at 50% 0%, #0b2c21 0%, #06190f 55%, #03110c 100%);
+  --ui-bar: #052017;
+  --ui-bar-text: #ecfdf5;
+  --ui-bar-icon: #a7d7c0;
+  --ui-input-bg: #062018;
+  --ui-icon: #34d399;
+  --ui-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Sidebar: midnight emerald in both themes, gold for the current item. */
+.sidebar {
+  background: linear-gradient(180deg, #072219 0%, #03110c 100%);
+}
+
+.nav-item[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.38), rgba(212, 175, 55, 0.06));
+  color: #fde68a;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35) inset;
+}
+
+.nav-item[aria-current="page"]::before {
+  background: #facc15;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
+}
+
+.nav-item[aria-current="page"] svg {
+  color: #fde68a;
+}
+
+/* Gold main buttons, outlined gold-text secondary buttons. */
+.button.primary,
+.segmented button[aria-checked="true"],
+.chip[aria-pressed="true"] {
+  background: var(--em-gold);
+  color: var(--em-gold-text);
+  box-shadow: var(--em-gold-glow);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--em-gold);
+}
+
+.segmented button[aria-checked="true"] svg {
+  color: var(--em-gold-text);
+}
+
+.switch:checked {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.45);
+}
+
+.tabs button[aria-selected="true"],
+.modal .tabs button[aria-selected="true"] {
+  background: linear-gradient(180deg, transparent 40%, rgba(212, 175, 55, 0.12));
+}
+
+.tabs button[aria-selected="true"]::after {
+  background: var(--em-tab-line);
+  box-shadow: var(--ui-tab-glow);
+}
+
+.progress-bar {
+  background: var(--em-progress);
+}
+
+.info-icon {
+  background: radial-gradient(circle at 35% 30%, #1f7a55, #0b3b2a);
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+.info-chip {
+  border-color: rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.input-with-icon:focus-within,
+.search:focus-within,
+.number-input:focus,
+.time-input:focus,
+.links-input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.28);
+}
+
+.modal {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .table-wrap {
+  border-color: rgba(52, 211, 153, 0.22);
+}
+
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .info-head {
+  background: rgba(8, 36, 27, 0.7);
+}
+
+.downloads tbody tr.selected {
+  box-shadow: inset 3px 0 0 #d4af37;
+}
+
+/* ---------- Download window ---------- */
+.dw {
+  --dw-bg: linear-gradient(180deg, #f7fbf9 0%, #eef7f2 100%);
+  --dw-bar-border: #cfe6da;
+  --dw-card-border: #cfe6da;
+  --dw-text: #0b2a1f;
+  --dw-text-2: #24473a;
+  --dw-label: #557a6a;
+  --dw-icon: #0f7a52;
+  --dw-tab: #3f6656;
+  --dw-tab-active: #0b2a1f;
+  --dw-speed: #8a6500;
+  --dw-speed-bg: rgba(212, 175, 55, 0.12);
+  --dw-speed-border: rgba(212, 175, 55, 0.5);
+  --dw-led-off: #dcefe5;
+  --dw-ring-track: #dcefe5;
+  --dw-ring-icon: #0f7a52;
+  --dw-good: #0f7a52;
+  --dw-btn-border: #d9c27a;
+  --dw-btn-text: #6b4f00;
+  --dw-btn-hover: rgba(212, 175, 55, 0.12);
+  --dw-wave-1: rgba(16, 185, 129, 0.1);
+  --dw-wave-2: rgba(212, 175, 55, 0.12);
+  --dw-track: #dcefe5;
+}
+
+:root[data-theme="dark"] .dw {
+  --dw-bg: radial-gradient(120% 80% at 50% 0%, #0b2c21 0%, #06190f 55%, #03110c 100%);
+  --dw-bar: #052017;
+  --dw-bar-border: rgba(52, 211, 153, 0.2);
+  --dw-card: rgba(8, 36, 27, 0.7);
+  --dw-card-border: rgba(52, 211, 153, 0.22);
+  --dw-text: #ecfdf5;
+  --dw-text-2: #c3e8d6;
+  --dw-label: #8fbfa9;
+  --dw-icon: #34d399;
+  --dw-tab: #a7d7c0;
+  --dw-tab-active: #fde68a;
+  --dw-speed: #facc15;
+  --dw-speed-bg: rgba(250, 204, 21, 0.08);
+  --dw-speed-border: rgba(250, 204, 21, 0.4);
+  --dw-led-off: rgba(52, 211, 153, 0.14);
+  --dw-ring-track: rgba(52, 211, 153, 0.16);
+  --dw-ring-core: #03110c;
+  --dw-ring-icon: #fde68a;
+  --dw-good: #34d399;
+  --dw-btn-border: rgba(212, 175, 55, 0.5);
+  --dw-btn-text: #fde68a;
+  --dw-btn-hover: rgba(212, 175, 55, 0.14);
+  --dw-input-bg: #062018;
+  --dw-wave-1: rgba(16, 185, 129, 0.18);
+  --dw-wave-2: rgba(212, 175, 55, 0.12);
+  --dw-track: rgba(52, 211, 153, 0.14);
+}
+
+.dw-btn.primary {
+  background: var(--em-gold);
+  color: var(--em-gold-text);
+  box-shadow: var(--em-gold-glow);
+}
+
+.dw-ring svg {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.3));
+}
+
+.dw-speed {
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.15);
+}
+
+/* Compact: smaller ring, title and readout; tighter spacing. */
+.dw-body {
+  gap: 9px;
+  padding: 11px 14px 10px;
+}
+
+.dw-ring {
+  width: 64px;
+  height: 64px;
+}
+
+.dw-ring-icon {
+  inset: 10px;
+}
+
+.dw-ring-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.dw-hero {
+  gap: 12px;
+}
+
+.dw-hero-main {
+  gap: 6px;
+}
+
+.dw-name {
+  font-size: 14.5px;
+}
+
+.dw-speed {
+  padding: 2px 10px;
+  font-size: 17px;
+}
+
+.dw-speed small {
+  font-size: 11px;
+}
+
+.dw-leds .leds {
+  height: 11px;
+  gap: 3px;
+}
+
+.dw-scale {
+  font-size: 10.5px;
+}
+
+.dw-card {
+  padding: 8px 11px;
+}
+
+.dw-cols > div {
+  gap: 5px;
+}
+
+.dw-row {
+  font-size: 12px;
+}
+
+.dw-btn {
+  height: 31px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.dw-footer {
+  padding: 6px 14px 2px;
+  margin: 0 -14px;
+}
+
+.dw-complete-head .dw-ring {
+  width: 54px;
+  height: 54px;
+}
+
+.dw-complete-text h1 {
+  font-size: 16px;
+}
+
+/* Status chips and totals: emerald and gold instead of blue. */
+:root {
+  --info: #0f7a52;
+  --info-soft: rgba(16, 185, 129, 0.12);
+}
+
+:root[data-theme="dark"] {
+  --info: #34d399;
+  --info-soft: rgba(52, 211, 153, 0.14);
+}
+
+.status-downloading .status-icon {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.stat-icon {
+  background: radial-gradient(circle at 35% 30%, #1f7a55, #0b3b2a);
+  border: 1.5px solid #d4af37;
+  color: #fde68a;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.stat-active .stat-icon {
+  background: radial-gradient(circle at 35% 30%, #34d399, #0f7a52);
+  color: #ecfdf5;
+}
+
+.stat-pending .stat-icon {
+  background: var(--em-gold);
+  color: var(--em-gold-text);
+}
+
+.stat-completed .stat-icon {
+  background: radial-gradient(circle at 35% 30%, #4ade80, #15803d);
+  color: #ecfdf5;
+}
+
+/* Right-click menus and toasts: emerald panels with a gold edge. */
+:root[data-theme="dark"] .context-menu,
+:root[data-theme="dark"] .toast {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: #071d15;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(16, 185, 129, 0.12);
+}
+
+.context-menu .menu-item:hover:not(:disabled),
+.context-menu .menu-item:focus-visible,
+.context-menu .menu-sub:hover > .menu-item {
+  background: rgba(16, 185, 129, 0.16);
+}
+
+.context-menu .menu-check {
+  color: #e0b93c;
+}
+
+/* The download window sizes itself to its content, so it never scrolls. */
+.dw .dw-body {
+  overflow: hidden;
+}

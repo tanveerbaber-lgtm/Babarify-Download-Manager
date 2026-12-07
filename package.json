@@ -13,7 +13,8 @@
     "lint:rust": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
     "check": "npm run typecheck && npm run test:extension && npm run test:rust && npm run lint:rust",
     "test:extension": "node --test extension/tests/rules.test.js",
-    "ext:pack": "node scripts/pack-extension.mjs"
+    "ext:pack": "node scripts/pack-extension.mjs",
+    "stats": "node scripts/download-stats.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2",

@@ -13,3 +13,15 @@ export const canRedownload = (d: Download) => d.status === "completed" || d.stat
 export function eligible(downloads: Download[], selected: Set<string>, predicate: (d: Download) => boolean) {
   return downloads.filter((d) => selected.has(d.id) && predicate(d)).map((d) => d.id);
 }
+
+/** Video and audio types Babarify Media Player opens (matches media_player.rs). */
+const MEDIA_EXTENSIONS = new Set([
+  "mp4", "m4v", "mkv", "mov", "avi", "wmv", "webm", "ts", "mts", "m2ts", "flv", "mpg", "mpeg", "3gp", "ogv",
+  "mp3", "m4a", "aac", "flac", "wav", "ogg", "oga", "opus", "wma",
+]);
+
+export const isMediaName = (name: string) => MEDIA_EXTENSIONS.has(name.split(".").pop()?.toLowerCase() ?? "");
+
+/** A video or audio download with something on disk to play: finished, or partly downloaded. */
+export const canPreview = (d: Download) =>
+  isMediaName(d.fileName) && (d.status === "completed" || (d.status !== "cancelled" && d.downloadedBytes > 0));

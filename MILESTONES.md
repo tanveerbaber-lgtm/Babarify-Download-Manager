@@ -18,8 +18,8 @@ Updated after every completed task. Verification evidence is in [RESULTS.md](RES
 | M6 — Security, Reliability and Performance | 10 | 1 | 11 | In progress |
 | M7 — Windows Installer and Release | 7 | 3 | 10 | In progress |
 | After 1.0 — Power features | 3 | 2 | 5 | In progress (roadmap: https://claude.ai/artifact/7StcfjyY9R3GVYrSQ7cW2n) |
-| M8 — BDM 1.1 Everyday power | 6 | 1 | 7 | In progress (Windows startup to confirm) |
-| **Total** | **75** | **10** | **85** | |
+| M8 — BDM 1.1 Everyday power | 6 | 2 | 8 | In progress (Windows startup to confirm; video preview to build) |
+| **Total** | **75** | **11** | **86** | |
 
 ## M1 — Desktop Foundation
 Build the application shell and establish the project architecture.
@@ -338,3 +338,13 @@ Phase 1.1 of the roadmap (https://claude.ai/artifact/7StcfjyY9R3GVYrSQ7cW2n), on
   - [x] Windows' "disk full" and yt-dlp's "not enough space" pause the download instead of failing and retrying
   - [x] The New Download dialog warns when the file won't fit in the chosen folder's drive
   - [x] Tests with a stand-in free-space reading: paused before fetching anything; paused mid-stream and finished after resuming
+- [~] Video preview in Babarify Media Player. *(a real preview in the installed app left)*
+  - [x] Preview in the download window (video and audio) and "Preview in Media Player" in the right-click menu;
+        Play instead of Open on the completed summary
+  - [x] Plays the finished file, or while downloading the part already on disk (the `.bdmpart` file, or the biggest
+        whole-format part in yt-dlp's work folder); stream fragments are skipped
+  - [x] Finds the player from its installer's uninstall entry, then the default folders; without it, a finished file
+        opens in the default app and a download in progress offers "Get Babarify Media Player"
+  - [x] Checked in the sample-data preview (both themes, without the player, the menu); `tsc` and `vite build` pass
+  - [x] `cargo test`: 199 passed, including the preview tests
+  - [ ] A real preview of a download in progress in the installed app

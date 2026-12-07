@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babarify Download Manager — Promo</title>
+<!-- Every animation is created paused; render.mjs calls setTime(t) for each frame. Open with ?t=12 to see a moment. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #020c08; }
+  body { font-family: "Segoe UI", "Segoe UI Variable Display", Arial, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(1100px 700px at 15% 0%, rgba(16,185,129,.22), transparent 60%),
+                radial-gradient(1000px 700px at 100% 100%, rgba(224,185,60,.18), transparent 60%),
+                linear-gradient(135deg, #020c08 0%, #04170f 50%, #06261b 100%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+  #g1 { width: 900px; height: 900px; left: -200px; top: -300px; background: rgba(16,185,129,.16); }
+  #g2 { width: 800px; height: 800px; right: -200px; bottom: -300px; background: rgba(224,185,60,.13); }
+  #grid { position: absolute; inset: -100px; opacity: .22;
+    background-image: radial-gradient(rgba(167,217,196,.5) 1.2px, transparent 1.4px); background-size: 46px 46px; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .gold { background: linear-gradient(90deg, #f8e58c, #e0b93c 55%, #b8860b); -webkit-background-clip: text; color: transparent; }
+  .tag { background: linear-gradient(90deg, #34d399, #a3d977 45%, #f8e58c 75%, #e0b93c); -webkit-background-clip: text; color: transparent; }
+  .rule { height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(224,185,60,0), #e0b93c, rgba(224,185,60,0)); }
+  .h { font-size: 82px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.05; }
+  .s { font-size: 34px; color: #a7d9c4; line-height: 1.35; }
+  .eyebrow { font-size: 22px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #34d399; }
+  .frame { position: absolute; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(224,185,60,.5);
+    box-shadow: 0 0 0 1px rgba(16,185,129,.2), 0 40px 100px rgba(0,0,0,.65), 0 0 60px rgba(16,185,129,.14); }
+  .frame img { display: block; width: 100%; }
+  .pill { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 999px;
+    background: rgba(4,21,15,.92); border: 1.5px solid rgba(224,185,60,.65); font-size: 27px; font-weight: 600; color: #f1fbf6;
+    box-shadow: 0 14px 40px rgba(0,0,0,.5), 0 0 24px rgba(224,185,60,.18); white-space: nowrap; }
+  .pill i { width: 14px; height: 14px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; flex: none; }
+  .card { position: absolute; width: 400px; padding: 26px 30px; border-radius: 18px; background: rgba(6,32,24,.9);
+    border: 1.5px solid rgba(52,211,153,.3); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .card b { display: block; font-size: 29px; color: #fff; }
+  .card span { display: block; margin-top: 6px; font-size: 22px; color: #a7d9c4; line-height: 1.35; }
+  .card svg { width: 40px; height: 40px; margin-bottom: 12px; }
+  .cursor { position: absolute; width: 44px; height: 44px; left: 0; top: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); z-index: 20; }
+  .click { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 4px solid #f8e58c; opacity: 0; z-index: 19; }
+
+  /* 1 Intro */
+  #s1 .logo { position: absolute; left: 50%; top: 230px; width: 300px; height: 300px; margin-left: -150px;
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,.6)) drop-shadow(0 0 50px rgba(224,185,60,.35)); }
+  #s1 .ring { position: absolute; left: 50%; top: 380px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 3px solid rgba(248,229,140,.8); }
+  #s1 .name { position: absolute; left: 0; right: 0; top: 570px; text-align: center; font-size: 110px; font-weight: 700; letter-spacing: -2px; }
+  #s1 .sub { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 46px; color: #a7d9c4; letter-spacing: 6px; }
+  #s1 .rule { position: absolute; left: 660px; width: 600px; top: 785px; }
+  #s1 .line { position: absolute; left: 0; right: 0; top: 815px; text-align: center; font-size: 40px; font-weight: 700; }
+  #s1 .sweep { position: absolute; top: 0; bottom: 0; width: 300px; left: -400px; background: linear-gradient(90deg, transparent, rgba(248,229,140,.12), transparent); transform: skewX(-20deg); }
+
+  /* 2 Speed */
+  #s2 .copy { position: absolute; left: 140px; top: 170px; width: 1640px; text-align: center; }
+  #s2 .copy .s { margin-top: 22px; }
+  #s2 .file { position: absolute; left: 180px; right: 180px; top: 520px; }
+  #s2 .file .head { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; color: #d1fae5; margin-bottom: 18px; }
+  #s2 .file .head b { font-size: 54px; }
+  #s2 .segs { display: grid; grid-template-columns: repeat(16, 1fr); gap: 8px; height: 92px; }
+  #s2 .seg { position: relative; border-radius: 10px; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.25); overflow: hidden; }
+  #s2 .seg div { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #10b981, #34d399 60%, #facc15); box-shadow: 0 0 18px rgba(52,211,153,.6); }
+  #s2 .conns { margin-top: 26px; display: flex; justify-content: space-between; font-size: 28px; color: #a7d9c4; }
+  #s2 .conns b { color: #f8e58c; font-size: 34px; }
+
+  /* 3 Main window */
+  #s3 .copy { position: absolute; left: 0; right: 0; top: 56px; text-align: center; }
+  #s3 .copy .s { margin-top: 12px; }
+  #s3 .frame { left: 290px; top: 250px; width: 1340px; }
+  #s3 .frame .light { position: absolute; inset: 0; opacity: 0; }
+
+  /* 4 Download window */
+  #s4 .copy { position: absolute; left: 120px; top: 130px; width: 760px; }
+  #s4 .copy .s { margin-top: 24px; }
+  #s4 .frame { left: 930px; top: 150px; width: 880px; }
+
+  /* 5 Video button */
+  #s5 .copy { position: absolute; left: 120px; top: 250px; width: 640px; }
+  #s5 .copy .s { margin-top: 24px; }
+  #s5 .player { position: absolute; left: 820px; top: 170px; width: 1000px; height: 563px; border-radius: 16px; overflow: hidden;
+    border: 1.5px solid rgba(224,185,60,.5); box-shadow: 0 40px 100px rgba(0,0,0,.65); }
+  #s5 .player svg.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #s5 .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+  #s5 .bar div { position: absolute; left: 24px; right: 24px; bottom: 26px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25); }
+  #s5 .bar div i { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; border-radius: 3px; background: #ef4444; }
+  #s5 .meta { position: absolute; left: 820px; top: 760px; font-size: 34px; font-weight: 700; }
+  #s5 .meta span { display: block; font-size: 24px; font-weight: 400; color: #8fb3a3; margin-top: 4px; }
+  #s5 #panelHost { position: absolute; inset: 0; }
+
+  /* 6 Preview */
+  #s6 .copy { position: absolute; left: 0; right: 0; top: 70px; text-align: center; }
+  #s6 .copy .s { margin-top: 14px; }
+  #s6 .win { left: 110px; top: 380px; width: 700px; }
+  #s6 .bmp { left: 850px; top: 340px; width: 980px; }
+  #s6 .live { position: absolute; left: 850px; top: 885px; width: 980px; display: flex; align-items: center; gap: 18px; font-size: 26px; color: #d1fae5; }
+  #s6 .live .track { flex: 1; height: 10px; border-radius: 5px; background: rgba(52,211,153,.15); overflow: hidden; }
+  #s6 .live .track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #10b981, #34d399 60%, #facc15); }
+  #s6 .dot { width: 14px; height: 14px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px #ef4444; }
+
+  /* 7 Browser */
+  #s7 .copy { position: absolute; left: 140px; top: 250px; width: 900px; }
+  #s7 .copy .s { margin-top: 24px; }
+  #s7 .badges { display: flex; gap: 22px; margin-top: 50px; }
+  #s7 .badge { display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-radius: 16px; border: 1.5px solid rgba(224,185,60,.6); background: rgba(4,21,15,.9); font-size: 27px; font-weight: 600; }
+  #s7 .badge svg { width: 42px; height: 42px; }
+  #s7 .frame { left: 1160px; top: 180px; width: 620px; }
+
+  /* 8 Safe */
+  #s8 .copy { position: absolute; left: 0; right: 0; top: 90px; text-align: center; }
+  #s8 .copy .s { margin-top: 14px; }
+  #s8 .shield { position: absolute; left: 50%; top: 330px; width: 220px; height: 250px; margin-left: -110px; filter: drop-shadow(0 0 40px rgba(52,211,153,.45)); }
+
+  /* 9 Feature wall */
+  #s9 .copy { position: absolute; left: 0; right: 0; top: 80px; text-align: center; }
+  #s9 .tiles { position: absolute; left: 150px; right: 150px; top: 290px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  #s9 .tile { height: 300px; padding: 34px 30px; border-radius: 22px; background: linear-gradient(160deg, rgba(10,42,32,.95), rgba(4,21,15,.95));
+    border: 1.5px solid rgba(52,211,153,.28); box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+  #s9 .tile svg { width: 56px; height: 56px; }
+  #s9 .tile b { display: block; margin-top: 26px; font-size: 31px; line-height: 1.2; }
+  #s9 .tile span { display: block; margin-top: 10px; font-size: 22px; color: #a7d9c4; line-height: 1.35; }
+
+  /* 10 End card */
+  #s10 .logo { position: absolute; left: 50%; top: 150px; width: 230px; height: 230px; margin-left: -115px; filter: drop-shadow(0 0 50px rgba(224,185,60,.4)); }
+  #s10 .name { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font-size: 92px; font-weight: 700; letter-spacing: -1.5px; }
+  #s10 .line { position: absolute; left: 0; right: 0; top: 530px; text-align: center; font-size: 38px; font-weight: 700; }
+  #s10 .rule { position: absolute; left: 610px; width: 700px; top: 610px; }
+  #s10 .cta { position: absolute; left: 50%; top: 660px; transform: translateX(-50%); padding: 26px 56px; border-radius: 999px;
+    background: linear-gradient(180deg, #f8e58c, #e0b93c 55%, #b8860b); color: #2b1d02; font-size: 40px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.25) inset, 0 20px 60px rgba(224,185,60,.45); }
+  #s10 .facts { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-size: 30px; color: #a7d9c4; }
+  #s10 .facts b { color: #fff; }
+  #s10 .facts2 { position: absolute; left: 0; right: 0; top: 875px; text-align: center; font-size: 26px; color: #8fb3a3; }
+  #black { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 100; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div id="grid"></div>
+
+  <!-- 1 Intro -->
+  <section class="scene" id="s1">
+    <div class="sweep"></div>
+    <div class="ring"></div>
+    <img class="logo" src="../../assets/brand/bdm-app-icon.png" alt="">
+    <div class="name">Babarify</div>
+    <div class="sub">DOWNLOAD MANAGER</div>
+    <div class="rule"></div>
+    <div class="line tag">Faster Downloads. More Possibilities.</div>
+  </section>
+
+  <!-- 2 Speed -->
+  <section class="scene" id="s2">
+    <div class="copy">
+      <div class="h">Download <span class="gold">faster.</span></div>
+      <div class="s">BDM splits every file into up to 16 parts and downloads them all at once.</div>
+    </div>
+    <div class="file">
+      <div class="head"><span>ubuntu-26.04-desktop-amd64.iso</span><b id="pct">0%</b></div>
+      <div class="segs" id="segs"></div>
+      <div class="conns"><span>Connections <b id="conns">0</b> / 16</span><span>Pause and resume any time</span></div>
+    </div>
+  </section>
+
+  <!-- 3 Main window -->
+  <section class="scene" id="s3">
+    <div class="copy">
+      <div class="h">Every download in <span class="gold">one place.</span></div>
+      <div class="s" id="s3sub">Queues, categories and a live speed meter for each file.</div>
+    </div>
+    <div class="frame" id="mainFrame"><img src="assets/main-dark.png" alt=""><img class="light" src="assets/main-light.png" alt=""></div>
+    <div class="pill" id="p31" style="left:120px;top:640px"><i></i>Queues & schedules</div>
+    <div class="pill" id="p32" style="left:1480px;top:330px"><i></i>Live speed</div>
+    <div class="pill" id="p33" style="left:1440px;top:860px"><i></i>Dark or light</div>
+  </section>
+
+  <!-- 4 Download window -->
+  <section class="scene" id="s4">
+    <div class="copy">
+      <div class="eyebrow">Every download, live</div>
+      <div class="h" style="margin-top:18px">Watch it <span class="gold">fly.</span></div>
+      <div class="s">Speed, time left and progress in one compact window.</div>
+    </div>
+    <div class="frame" id="dwFrame"><img src="assets/window-dark.png" alt=""></div>
+    <div class="card" id="c41" style="left:120px;top:700px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e0b93c" stroke-width="2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      <b>Pause & resume</b><span>Pick up where you left off, even after a restart.</span></div>
+    <div class="card" id="c42" style="left:560px;top:700px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e0b93c" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      <b>Automatic retries</b><span>Dropped connections come back on their own.</span></div>
+    <div class="card" id="c43" style="left:1000px;top:700px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e0b93c" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      <b>Refresh expired links</b><span>Paste a new link and keep your progress.</span></div>
+    <div class="card" id="c44" style="left:1440px;top:700px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e0b93c" stroke-width="2" stroke-linecap="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg>
+      <b>Speed limits</b><span>Keep the rest of your internet smooth.</span></div>
+  </section>
+
+  <!-- 5 Video button -->
+  <section class="scene" id="s5">
+    <div class="copy">
+      <div class="eyebrow">Video and audio</div>
+      <div class="h" style="margin-top:18px">One click on <span class="gold">any video.</span></div>
+      <div class="s">Pick 4K, 1080p or audio only. BDM does the rest.</div>
+    </div>
+    <div class="player" id="player">
+      <svg class="sky" viewBox="0 0 750 422" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a3a"/><stop offset=".38" stop-color="#1f6f6a"/><stop offset=".72" stop-color="#e0b93c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="750" height="422" fill="url(#sky)"/><circle id="sun" cx="560" cy="300" r="48" fill="#fde68a" opacity=".85"/><path d="M0 305C40 250 70 225 120 240C160 190 200 195 245 255C280 245 300 240 330 278C350 274 365 276 370 280C405 228 440 205 470 212C500 220 540 250 560 278C590 272 620 270 640 275C680 250 720 245 750 255V422H0Z" fill="#06140f"/></svg>
+      <div class="bar"><div><i></i></div></div>
+      <div id="panelHost"></div>
+    </div>
+    <div class="meta">Mountain Sunrise Timelapse<span>Nature Clips · 4:05</span></div>
+  </section>
+
+  <!-- 6 Preview -->
+  <section class="scene" id="s6">
+    <div class="copy">
+      <div class="h">Watch it <span class="gold">while it downloads.</span></div>
+      <div class="s">Click Preview and it plays in Babarify Media Player.</div>
+    </div>
+    <div class="frame win" id="winFrame"><img src="assets/window-dark.png" alt=""></div>
+    <div class="frame bmp" id="bmpFrame"><img src="assets/media-player.png" alt=""></div>
+    <div class="live" id="live"><span class="dot"></span><span>Playing while downloading</span><div class="track"><i id="liveBar"></i></div><b id="livePct">38%</b></div>
+  </section>
+
+  <!-- 7 Browser -->
+  <section class="scene" id="s7">
+    <div class="copy">
+      <div class="eyebrow">Browser extension</div>
+      <div class="h" style="margin-top:18px">Right from your <span class="gold">browser.</span></div>
+      <div class="s">Downloads, links and videos go straight to BDM. Free for Chrome and Edge.</div>
+      <div class="badges">
+        <div class="badge" id="b71"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1a73e8"/><path d="M24 2a22 22 0 0 1 19 11H24a11 11 0 0 0-9.5 5.5L5 13A22 22 0 0 1 24 2z" fill="#ea4335"/><path d="M43 13a22 22 0 0 1-17 33l9.5-16.5A11 11 0 0 0 34 18z" fill="#fbbc04"/><path d="M5 13l9.5 16.5A11 11 0 0 0 26 35l-9.5 11A22 22 0 0 1 5 13z" fill="#34a853"/><circle cx="24" cy="24" r="8.5" fill="#fff"/><circle cx="24" cy="24" r="6.5" fill="#1a73e8"/></svg>Chrome Web Store</div>
+        <div class="badge" id="b72"><svg viewBox="0 0 48 48"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c3f2"/><stop offset="1" stop-color="#0c59a4"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#eg)"/><path d="M12 28c0-9 7-15 15-15 7 0 11 4 11 8 0 3-3 5-7 5H20c0 5 5 8 11 8 3 0 6-1 8-2-3 5-9 8-15 8-7 0-12-5-12-12z" fill="#7fe07a" opacity=".9"/></svg>Microsoft Edge</div>
+      </div>
+    </div>
+    <div class="frame" id="popFrame"><img src="assets/popup-dark.png" alt=""></div>
+  </section>
+
+  <!-- 8 Safe -->
+  <section class="scene" id="s8">
+    <div class="copy">
+      <div class="h">Safe. Private. <span class="gold">Yours.</span></div>
+      <div class="s">Everything stays on your PC.</div>
+    </div>
+    <svg class="shield" viewBox="0 0 24 28" fill="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><path d="M12 1l10 4v8c0 7-4.5 11.5-10 14C6.5 24.5 2 20 2 13V5z" fill="url(#sg)" stroke="#f8e58c" stroke-width="1"/><path id="tick" d="M7 14l3.5 3.5L17.5 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="pill" id="p81" style="left:150px;top:680px"><i></i>Virus scan with Microsoft Defender</div>
+    <div class="pill" id="p82" style="left:770px;top:680px"><i></i>No ads</div>
+    <div class="pill" id="p83" style="left:1010px;top:680px"><i></i>No tracking</div>
+    <div class="pill" id="p84" style="left:1300px;top:680px"><i></i>No account needed</div>
+    <div class="pill" id="p85" style="left:520px;top:800px"><i></i>Checks free disk space</div>
+    <div class="pill" id="p86" style="left:1000px;top:800px"><i></i>Blocks unsafe local addresses</div>
+  </section>
+
+  <!-- 9 Feature wall -->
+  <section class="scene" id="s9">
+    <div class="copy"><div class="h">And so <span class="gold">much more.</span></div></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- 10 End card -->
+  <section class="scene" id="s10">
+    <img class="logo" src="../../assets/brand/bdm-app-icon.png" alt="">
+    <div class="name">Babarify Download Manager</div>
+    <div class="line tag">Faster Downloads. More Possibilities.</div>
+    <div class="rule"></div>
+    <div class="cta">babarify.com/babarify-download-manager</div>
+    <div class="facts"><b>Free</b> for Windows 10 and 11 · Extension for Chrome and Edge</div>
+    <div class="facts2">No ads · No account · No tracking</div>
+  </section>
+
+  <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.6 1.6 3.9 7.3-2.7 1.4-3.9-7.4L4 19z" fill="#fff" stroke="#04150f" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  <div class="click" id="click"></div>
+  <div id="black"></div>
+</div>
+
+<script src="panel.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const anims = [];
+const EASE = "cubic-bezier(.2,.8,.2,1)";
+function A(sel, frames, start, dur, easing = EASE) {
+  const el = typeof sel === "string" ? $(sel) : sel;
+  const a = el.animate(frames, { delay: start * 1000, duration: dur * 1000, fill: "both", easing });
+  a.pause();
+  anims.push(a);
+  return a;
+}
+// A scene fades in at `start` and out at `end`.
+function scene(sel, start, end, fadeIn = 0.45, fadeOut = 0.45) {
+  const d = end - start;
+  A(sel, [{ opacity: 0, offset: 0 }, { opacity: 1, offset: fadeIn / d }, { opacity: 1, offset: 1 - fadeOut / d }, { opacity: 0, offset: 1 }], start, d, "linear");
+}
+const rise = (sel, t, d = 0.8, y = 40) => A(sel, [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: "none" }], t, d);
+const pop = (sel, t, d = 0.6) => A(sel, [{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "scale(1)" }], t, d, "cubic-bezier(.3,1.5,.5,1)");
+
+// Bars are 2.4 s (100 BPM); scenes change on bar lines.
+const T = { s1: 0, s2: 7.2, s3: 14.4, s4: 24, s5: 31.2, s6: 40.8, s7: 48, s8: 55.2, s9: 62.4, s10: 69.6, end: 76.8 };
+
+// Background drift for the whole film.
+A("#g1", [{ transform: "translate(0,0)" }, { transform: "translate(500px,300px)" }], 0, T.end, "ease-in-out");
+A("#g2", [{ transform: "translate(0,0)" }, { transform: "translate(-500px,-250px)" }], 0, T.end, "ease-in-out");
+A("#grid", [{ transform: "translate(0,0)" }, { transform: "translate(46px,92px)" }], 0, T.end, "linear");
+
+// 1 Intro
+scene("#s1", T.s1, T.s2, 0.6, 0.5);
+A("#s1 .logo", [{ opacity: 0, transform: "scale(.4) rotate(-20deg)" }, { opacity: 1, transform: "scale(1.06) rotate(0)" , offset: .7 }, { opacity: 1, transform: "scale(1)" }], 0.4, 1.4);
+A("#s1 .ring", [{ opacity: 0, transform: "scale(.8)" }, { opacity: .9, transform: "scale(1)", offset: .2 }, { opacity: 0, transform: "scale(2.2)" }], 1.3, 1.6, "ease-out");
+rise("#s1 .name", 1.8, 0.9, 50);
+rise("#s1 .sub", 2.3, 0.9, 30);
+A("#s1 .rule", [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 3.0, 0.9);
+rise("#s1 .line", 3.3, 0.9, 20);
+A("#s1 .sweep", [{ left: "-400px" }, { left: "2300px" }], 3.6, 1.6, "ease-in-out");
+
+// 2 Speed
+scene("#s2", T.s2, T.s3);
+rise("#s2 .copy .h", T.s2 + 0.2);
+rise("#s2 .copy .s", T.s2 + 0.6);
+rise("#s2 .file", T.s2 + 1.0, 0.8, 60);
+const segs = $("#segs");
+for (let i = 0; i < 16; i++) segs.insertAdjacentHTML("beforeend", '<div class="seg"><div></div></div>');
+const segFill = [...segs.querySelectorAll(".seg div")];
+const rates = Array.from({ length: 16 }, (_, i) => 0.78 + ((i * 37) % 23) / 100);
+
+// 3 Main window
+scene("#s3", T.s3, T.s4);
+rise("#s3 .copy .h", T.s3 + 0.2);
+rise("#s3 .copy .s", T.s3 + 0.5);
+A("#mainFrame", [{ opacity: 0, transform: "perspective(1800px) rotateX(18deg) translateY(160px) scale(.92)" }, { opacity: 1, transform: "perspective(1800px) rotateX(0) translateY(0) scale(1)", offset: .16 }, { opacity: 1, transform: "perspective(1800px) rotateX(0) translateY(-10px) scale(1.04)" }], T.s3 + 0.4, 9.2, "cubic-bezier(.25,.8,.3,1)");
+pop("#p31", T.s3 + 2.4);
+pop("#p32", T.s3 + 3.2);
+A("#mainFrame .light", [{ opacity: 0 }, { opacity: 1 }], T.s3 + 6.0, 0.8, "ease-in-out");
+pop("#p33", T.s3 + 6.2);
+
+// 4 Download window
+scene("#s4", T.s4, T.s5);
+rise("#s4 .eyebrow", T.s4 + 0.1);
+rise("#s4 .copy .h", T.s4 + 0.3);
+rise("#s4 .copy .s", T.s4 + 0.6);
+A("#dwFrame", [{ opacity: 0, transform: "translateX(120px) scale(.9)" }, { opacity: 1, transform: "none" }], T.s4 + 0.4, 1.0);
+rise("#c41", T.s4 + 2.0);
+rise("#c42", T.s4 + 2.6);
+rise("#c43", T.s4 + 3.2);
+rise("#c44", T.s4 + 3.8);
+
+// 5 Video button
+scene("#s5", T.s5, T.s6);
+rise("#s5 .eyebrow", T.s5 + 0.1);
+rise("#s5 .copy .h", T.s5 + 0.3);
+rise("#s5 .copy .s", T.s5 + 0.6);
+A("#player", [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], T.s5 + 0.2, 0.9);
+rise("#s5 .meta", T.s5 + 0.7, 0.8, 20);
+A("#sun", [{ transform: "translateY(30px)" }, { transform: "translateY(-30px)" }], T.s5, 9.6, "linear");
+
+// 6 Preview
+scene("#s6", T.s6, T.s7);
+rise("#s6 .copy .h", T.s6 + 0.2);
+rise("#s6 .copy .s", T.s6 + 0.5);
+A("#winFrame", [{ opacity: 0, transform: "translateX(-80px)" }, { opacity: 1, transform: "none" }], T.s6 + 0.4, 0.9);
+A("#bmpFrame", [{ opacity: 0, transform: "translate(-260px,60px) scale(.3)" }, { opacity: 1, transform: "none" }], T.s6 + 2.5, 0.9, "cubic-bezier(.2,.9,.25,1)");
+rise("#live", T.s6 + 3.1, 0.7, 20);
+
+// 7 Browser
+scene("#s7", T.s7, T.s8);
+rise("#s7 .eyebrow", T.s7 + 0.1);
+rise("#s7 .copy .h", T.s7 + 0.3);
+rise("#s7 .copy .s", T.s7 + 0.6);
+pop("#b71", T.s7 + 1.6);
+pop("#b72", T.s7 + 2.0);
+A("#popFrame", [{ opacity: 0, transform: "translateY(-60px) scale(.9)" }, { opacity: 1, transform: "none" }], T.s7 + 0.6, 1.0, "cubic-bezier(.3,1.3,.5,1)");
+
+// 8 Safe
+scene("#s8", T.s8, T.s9);
+rise("#s8 .copy .h", T.s8 + 0.2);
+rise("#s8 .copy .s", T.s8 + 0.5);
+pop("#s8 .shield", T.s8 + 0.8, 0.8);
+A("#tick", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], T.s8 + 1.4, 0.6, "ease-out");
+["#p81", "#p82", "#p83", "#p84", "#p85", "#p86"].forEach((p, i) => pop(p, T.s8 + 2.0 + i * 0.35));
+
+// 9 Feature wall
+scene("#s9", T.s9, T.s10);
+rise("#s9 .copy .h", T.s9 + 0.2);
+const ICON = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="#e0b93c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const TILES = [
+  [ICON('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'), "Queues & schedules", "Download overnight or when the PC is free."],
+  [ICON('<path d="M4 6h16M4 12h16M4 18h10"/>'), "Batch downloads", "Paste a list or a numbered pattern."],
+  [ICON('<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>'), "Copied links", "BDM offers to download links you copy."],
+  [ICON('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/>'), "Subtitles & chapters", "Cover art and captions with your videos."],
+  [ICON('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'), "Smart categories", "Videos, music and documents sorted for you."],
+  [ICON('<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'), "SHA-256 checksums", "Check a file is exactly what the site published."],
+  [ICON('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'), "Dark & light", "A look that suits your desk, day or night."],
+  [ICON('<path d="M4 17l6-6-6-6M12 19h8"/>'), "Command line & links", "Add downloads from scripts and bdm:// links."],
+];
+const tiles = $("#tiles");
+TILES.forEach(([icon, b, s], i) => {
+  tiles.insertAdjacentHTML("beforeend", `<div class="tile" id="t${i}">${icon}<b>${b}</b><span>${s}</span></div>`);
+  pop(`#t${i}`, T.s9 + 0.6 + i * 0.22, 0.55);
+});
+
+// 10 End card
+scene("#s10", T.s10, T.end + 1, 0.4, 0.01);
+A("#s10 .logo", [{ opacity: 0, transform: "scale(.5)" }, { opacity: 1, transform: "scale(1.08)", offset: .7 }, { opacity: 1, transform: "scale(1)" }], T.s10 + 0.1, 1.0);
+rise("#s10 .name", T.s10 + 0.6);
+rise("#s10 .line", T.s10 + 1.0, 0.8, 20);
+A("#s10 .rule", [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], T.s10 + 1.3, 0.8);
+A("#s10 .cta", [{ opacity: 0, transform: "translateX(-50%) scale(.8)" }, { opacity: 1, transform: "translateX(-50%) scale(1)" }], T.s10 + 1.6, 0.7, "cubic-bezier(.3,1.5,.5,1)");
+rise("#s10 .facts", T.s10 + 2.2, 0.8, 20);
+rise("#s10 .facts2", T.s10 + 2.5, 0.8, 20);
+A("#black", [{ opacity: 0 }, { opacity: 1 }], T.end - 1.0, 1.0, "linear");
+
+// The cursor: video button (scene 5), then Preview (scene 6). Positions are in stage pixels.
+// Positions are where the arrow's tip should be (the tip sits 7,4 px into the image).
+const P = (x, y) => `translate(${x - 7}px, ${y - 4}px)`;
+A("#cursor", [
+  { transform: P(1990, 1200), opacity: 0, offset: 0 },
+  { transform: P(1990, 1200), opacity: 0, offset: (T.s5 + 1.6) / T.end },
+  { transform: P(1700, 600), opacity: 1, offset: (T.s5 + 2.0) / T.end },
+  { transform: P(1592, 220), opacity: 1, offset: (T.s5 + 2.8) / T.end },
+  { transform: P(1592, 220), opacity: 1, offset: (T.s5 + 3.6) / T.end },
+  { transform: P(1600, 382), opacity: 1, offset: (T.s5 + 4.6) / T.end },
+  { transform: P(1600, 382), opacity: 1, offset: (T.s5 + 5.6) / T.end },
+  { transform: P(1990, 700), opacity: 0, offset: (T.s5 + 7.0) / T.end },
+  { transform: P(600, 1150), opacity: 0, offset: (T.s6 + 0.8) / T.end },
+  { transform: P(300, 820), opacity: 1, offset: (T.s6 + 1.4) / T.end },
+  { transform: P(192, 735), opacity: 1, offset: (T.s6 + 2.0) / T.end },
+  { transform: P(192, 735), opacity: 1, offset: (T.s6 + 2.8) / T.end },
+  { transform: P(-100, 1150), opacity: 0, offset: (T.s6 + 3.8) / T.end },
+  { transform: P(-100, 1150), opacity: 0, offset: 1 },
+].map((k) => ({ ...k, easing: "ease-in-out" })), 0, T.end, "linear");
+const clickAt = (x, y, t) => A(document.body.appendChild(Object.assign($("#click").cloneNode(), { id: "" })),
+  [{ opacity: 0, transform: `translate(${x}px,${y}px) scale(.3)` }, { opacity: 1, transform: `translate(${x}px,${y}px) scale(.6)`, offset: .2 }, { opacity: 0, transform: `translate(${x}px,${y}px) scale(1.3)` }], t, 0.6, "ease-out");
+clickAt(1592, 220, T.s5 + 2.9);
+clickAt(1600, 382, T.s5 + 4.7);
+clickAt(192, 735, T.s6 + 2.2);
+
+// The real video button (styles and markup from extension/src/video-panel.js), zoomed for 1080p.
+const host = $("#panelHost").attachShadow({ mode: "open" });
+host.innerHTML = "<style>" + PANEL.style + "</style>" + PANEL.shell;
+const wrap = host.querySelector(".wrap");
+wrap.classList.add("show");
+Object.assign(wrap.style, { position: "absolute", top: "14px", right: "14px", zoom: "1.9" });
+const row = (tag, res, badge, size, audio) => `<button class="item${audio ? " audio" : ""}"><span class="tag">${tag}</span><span class="name"><span class="res">${res}</span>${badge ? `<span class="badge">${badge}</span>` : ""}</span><span class="size">${size}</span></button>`;
+host.querySelector(".menu").innerHTML = `<div class="title">Mountain Sunrise Timelapse</div><div class="group">Video</div>${row("MP4", "2160p", "4K", "≈ 1.1 GB")}${row("MP4", "1080p", "HD", "≈ 273 MB")}${row("MP4", "720p", "HD", "≈ 125 MB")}<div class="group">Audio</div>${row("MP3", "Audio only", "", "≈ 5.6 MB", true)}`;
+const menu = host.querySelector(".menu");
+const items = [...host.querySelectorAll(".item")];
+const mainBtn = host.querySelector(".main");
+
+function clamp(x) { return Math.max(0, Math.min(1, x)); }
+function tick(t) {
+  // Scene 2: sixteen parts filling at slightly different speeds; connections count up.
+  const k = clamp((t - (T.s2 + 1.6)) / 4.6);
+  let sum = 0;
+  segFill.forEach((el, i) => {
+    const start = T.s2 + 1.5 + i * 0.07;
+    const p = clamp(((t - start) / 4.4) * rates[i]);
+    const eased = 1 - Math.pow(1 - p, 1.6);
+    el.style.width = (eased * 100).toFixed(2) + "%";
+    sum += eased;
+  });
+  $("#pct").textContent = Math.round((sum / 16) * 100) + "%";
+  $("#conns").textContent = String(Math.min(16, Math.max(0, Math.floor((t - (T.s2 + 1.5)) / 0.07) + 1)));
+  // Scene 5: the menu opens on the click and a quality is highlighted.
+  const open = t >= T.s5 + 2.95 && t < T.s5 + 6.6;
+  menu.classList.toggle("show", open);
+  mainBtn.setAttribute("aria-expanded", String(open));
+  items.forEach((it, i) => (it.style.background = i === 1 && t >= T.s5 + 4.4 && t < T.s5 + 6.6 ? "rgba(16,185,129,.32)" : ""));
+  // Scene 6: the preview keeps playing while the download goes on.
+  const lp = 38 + clamp((t - (T.s6 + 3.2)) / 3.8) * 21;
+  $("#liveBar").style.width = lp + "%";
+  $("#livePct").textContent = Math.round(lp) + "%";
+}
+
+window.setTime = (t) => {
+  for (const a of anims) a.currentTime = t * 1000;
+  tick(t);
+};
+window.DURATION = T.end;
+const q = new URLSearchParams(location.search).get("t");
+setTime(q ? Number(q) : 0);
+</script>
+</body>
+</html>
