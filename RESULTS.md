@@ -1188,3 +1188,23 @@ Folder: `E:\Babarify Download Manager Files\Babarify-Website-Handover-Babarify-D
 - **PDFs** rebuilt: complete-product-documentation, technical-review-report and screenshot-gallery.
 - **Checks:** all 5 JSON files parse, and every screenshot path listed in screenshots.json exists.
 - **Open:** the website describes the current build. GitHub still serves the 14 Nov installer and the older Edge zip, so publish the new installer before the page goes live. Nothing is uploaded or committed.
+
+## New installer published on GitHub (2026-12-07)
+
+- **Release:** the v1.0.0 release in tanveerbaber-lgtm/Babarify-Download-Manager now has three replaced files:
+  - `BabarifyDownloadManager_1.0.0_x64-setup.exe`: 3,833,839 bytes, SHA-256 7a48aaa9…a0cca7fe.
+  - `BabarifyDownloadManager_1.0.0_browser-extension.zip`: Edge extension 1.0.2, SHA-256 527fde85…0eea4f.
+  - `SHA256SUMS.txt`, rewritten with both checksums.
+- **Check:** I downloaded the public `releases/latest/download` link. Its SHA-256 matches, and `sha256sum -c` passes.
+- **Handover package:** the notes that said the old build was still live now say the release is done, and the PDFs are rebuilt.
+- **Code:** commit 399b148 is pushed to main.
+
+## Edge Add-ons ID (2026-12-07)
+
+- **Edge Add-ons listing:** Partner Center gave the extension the CRX ID `onafmbkknddikfpjgbjjjepijpbbaejk`. It's added to `EXTENSION_IDS` in `src-tauri/src/browser/mod.rs`, with a test in `host.rs`. Once updated, BDM registers again by itself, so existing users don't need to do anything.
+- **Listing text:** the Edge description, the permission reasons and the data-usage answers are the same as Chrome's. Edge accepts PNG images only, so they're in `store-assets/edge-png/`, including a new 300×300 logo.
+- **Clippy fix:** Clippy failed on a nested `if let` in `media_player.rs`, so I rewrote it. It behaves the same.
+- **Tests:** 200 Rust tests, 14 extension tests and Clippy all pass.
+- **Order:** the Edge listing must not be published until GitHub serves an installer built with this ID.
+- **Installer:** built 2026-12-07, 3,833,671 bytes, SHA-256 `fcfa856db0e03d5ae46117cd310131f7310f381989cbf1c094430acb3ccdae03`. Both `bdm.exe` and `bdm-native-host.exe` contain the Edge ID. It isn't uploaded yet.
+- **Published (2026-12-07):** this installer and the new `SHA256SUMS.txt` are on the v1.0.0 release. The public download passes `sha256sum -c`. The handover package now has the new SHA-256 and size, and its PDFs are rebuilt. The Edge listing can now be published.

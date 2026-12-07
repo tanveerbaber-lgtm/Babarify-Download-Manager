@@ -76,13 +76,15 @@ BDM"; the New Download dialog in BDM after clicking a download link; the extensi
    a personal Microsoft account (or a personal GitHub account). There is no registration fee; work or school
    accounts aren't accepted.
 2. **Create new extension** → upload the same ZIP (with its own version). Note the **extension ID** shown on the
-   overview after upload (step 3 above).
+   overview after upload (step 3 above). BDM's Edge Add-ons ID is `onafmbkknddikfpjgbjjjepijpbbaejk` (CRX ID under
+   Extension overview → Extension identity); it's in `EXTENSION_IDS` from the 2026-12-07 build.
 3. **Availability:** Public or Hidden; markets.
 4. **Properties:** category (Productivity), website, support contact.
 5. **Privacy:** single purpose, a justification per permission, remote code **No**, data usage (as for Chrome) and
    the privacy policy URL. Microsoft treats incomplete or inaccurate disclosures as a policy violation.
 6. **Store listings:** description (250–10,000 characters, must describe all functionality), logo, optional
-   screenshots, promo tiles and YouTube video, up to 7 search terms.
+   screenshots, promo tiles and YouTube video, up to 7 search terms. Edge accepts PNG only: use
+   `store-assets/edge-png/` (300×300 logo, 440×280 and 1400×560 tiles, five 1280×800 screenshots).
 7. **Notes for certification:** the same explanation as Chrome's test instructions, with a link to the installer.
 8. **Publish.** Certification can take up to seven business days.
 

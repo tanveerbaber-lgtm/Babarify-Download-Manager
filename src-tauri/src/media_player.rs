@@ -36,10 +36,11 @@ pub fn find() -> Option<PathBuf> {
     {
         use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
         for root in [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE] {
-            if let Ok(key) = winreg::RegKey::predef(root).open_subkey(UNINSTALL_KEY) {
-                if let Ok(dir) = key.get_value::<String, _>("InstallLocation") {
-                    candidates.push(PathBuf::from(dir).join(EXE));
-                }
+            let dir = winreg::RegKey::predef(root)
+                .open_subkey(UNINSTALL_KEY)
+                .and_then(|key| key.get_value::<String, _>("InstallLocation"));
+            if let Ok(dir) = dir {
+                candidates.push(PathBuf::from(dir).join(EXE));
             }
         }
     }
